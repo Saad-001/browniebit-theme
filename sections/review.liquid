@@ -1,0 +1,253 @@
+{%- liquid
+  assign burgundy = section.settings.burgundy_color
+  assign cream = section.settings.cream_color
+  assign muted = burgundy | color_modify: 'alpha', 0.6
+  assign section_id = 'reviews-' | append: section.id
+-%}
+
+<style>
+  #{{ section_id }} {
+    --r-burgundy: {{ burgundy }};
+    --r-cream: {{ cream }};
+    --r-muted: {{ muted }};
+    --r-card: {{ cream | color_lighten: 4 }};
+    background: var(--r-cream);
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  #{{ section_id }} .r-container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .r-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.1;
+    color: var(--r-burgundy);
+    text-align: center;
+    margin: 0 0 64px;
+    letter-spacing: -0.01em;
+  }
+
+  #{{ section_id }} .r-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+    gap: 32px;
+  }
+
+  #{{ section_id }} .r-card {
+    background: var(--r-card);
+    border-radius: 16px;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease;
+  }
+
+  #{{ section_id }} .r-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px {{ burgundy | color_modify: 'alpha', 0.15 }};
+  }
+
+  #{{ section_id }} .r-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+
+  #{{ section_id }} .r-stars svg {
+    width: 20px;
+    height: 20px;
+    color: var(--r-burgundy);
+    fill: currentColor;
+  }
+
+  #{{ section_id }} .r-quote {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--r-muted);
+    margin: 0 0 32px;
+    flex-grow: 1;
+  }
+
+  #{{ section_id }} .r-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--r-burgundy);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    #{{ section_id }} {
+      padding: 64px 18px 72px;
+    }
+    #{{ section_id }} .r-title {
+      margin-bottom: 40px;
+    }
+    #{{ section_id }} .r-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    #{{ section_id }} .r-card {
+      padding: 32px 28px;
+    }
+    #{{ section_id }} .r-quote {
+      margin-bottom: 24px;
+    }
+  }
+</style>
+
+<section id="{{ section_id }}">
+  <div class="r-container">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="r-title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="r-grid">
+      {%- for block in section.blocks -%}
+        <div class="r-card" {{ block.shopify_attributes }}>
+
+          <div class="r-stars" aria-label="{{ block.settings.stars }} av 5 stjerner">
+            {%- for i in (1..block.settings.stars) -%}
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            {%- endfor -%}
+          </div>
+
+          {%- if block.settings.quote != blank -%}
+            <p class="r-quote">{{ block.settings.quote }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.name != blank -%}
+            <p class="r-name">{{ block.settings.name }}</p>
+          {%- endif -%}
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kundeanmeldelser",
+  "tag": "section",
+  "class": "section-reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tittel",
+      "default": "Hva kundene sier"
+    },
+    {
+      "type": "header",
+      "content": "Farger"
+    },
+    {
+      "type": "color",
+      "id": "burgundy_color",
+      "label": "Burgunder",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "color",
+      "id": "cream_color",
+      "label": "Krem bakgrunn",
+      "default": "#F7F0E3"
+    },
+    {
+      "type": "header",
+      "content": "Avstand"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding topp",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bunn",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Anmeldelse",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Antall stjerner",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Anmeldelse",
+          "default": "Den perfekte gaven! Mamma ble så glad, og sjokoladen var utrolig god. Bestiller igjen til neste bursdag!"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Navn",
+          "default": "Camilla O."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kundeanmeldelser",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Den perfekte gaven! Mamma ble så glad, og sjokoladen var utrolig god. Bestiller igjen til neste bursdag!",
+            "name": "Camilla O."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Innpakningen var så vakker at jeg nesten ikke ville åpne den. Og smaken helt fantastisk!",
+            "name": "Sara M."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Så enkelt å bestille, og leveringen kom akkurat som lovet. Anbefales på det varmeste!",
+            "name": "Lena K."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

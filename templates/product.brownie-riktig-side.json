@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "disabled": true,
+      "settings": {
+        "image_mode": "preview",
+        "default_preview": "DIN\nTEKST\nHER",
+        "show_reviews": true,
+        "review_count": "127",
+        "review_label": "anmeldelser",
+        "size_label": "Størrelse",
+        "size_value": "20 × 20 cm",
+        "helper_text": "Maks 7 tegn per rad. La feltene stå tomme hvis du ønsker brownieslab uten personlig tekst.",
+        "cart_button_text": "Legg i handlekurv",
+        "flavor_1_color": "#3f2418",
+        "flavor_2_color": "#c89860",
+        "flavor_3_color": "#8b5e2e",
+        "flavor_4_color": "#5c1a2e",
+        "show_trust": true,
+        "trust_1_title": "🇳🇴 Laget i Oslo",
+        "trust_1_subtitle": "Håndlaget hver uke",
+        "trust_2_title": "📦 Posten",
+        "trust_2_subtitle": "Frakt 52 kr",
+        "trust_3_title": "🍫 Cacao Barry",
+        "trust_3_subtitle": "Premium sjokolade"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products"
+  ]
+}

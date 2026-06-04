@@ -1,0 +1,279 @@
+{%- liquid
+  assign burgundy = section.settings.burgundy_color
+  assign cream = section.settings.cream_color
+  assign cream_muted = burgundy | color_modify: 'alpha', 0.55
+  assign card_muted = cream | color_modify: 'alpha', 0.55
+  assign section_id = 'hero-' | append: section.id
+-%}
+
+<style>
+  #{{ section_id }} {
+    --h-burgundy: {{ burgundy }};
+    --h-cream: {{ cream }};
+    --h-cream-muted: {{ cream_muted }};
+    --h-card-muted: {{ card_muted }};
+    background: var(--h-cream);
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  #{{ section_id }} .h-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  #{{ section_id }} .h-card {
+    background: var(--h-burgundy);
+    border-radius: 20px;
+    padding: 96px 48px;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    {%- if section.settings.card_image != blank -%}
+      background-image: url('{{ section.settings.card_image | image_url: width: 1200 }}');
+      background-size: cover;
+      background-position: center;
+    {%- endif -%}
+  }
+
+  #{{ section_id }} .h-card-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--h-card-muted);
+    margin-bottom: 40px;
+  }
+
+  #{{ section_id }} .h-card-quote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.25;
+    color: var(--h-cream);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  #{{ section_id }} .h-content {
+    max-width: 560px;
+  }
+
+  #{{ section_id }} .h-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.1;
+    color: var(--h-burgundy);
+    margin: 0 0 24px;
+    letter-spacing: -0.015em;
+  }
+
+  #{{ section_id }} .h-desc {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--h-cream-muted);
+    margin: 0 0 40px;
+  }
+
+  #{{ section_id }} .h-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--h-burgundy);
+    color: var(--h-cream);
+    font-size: 16px;
+    font-weight: 500;
+    padding: 18px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #{{ section_id }} .h-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px {{ burgundy | color_modify: 'alpha', 0.4 }};
+  }
+
+  #{{ section_id }} .h-button-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  #{{ section_id }} .h-button:hover .h-button-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 860px) {
+    #{{ section_id }} {
+      padding: 56px 18px 72px;
+    }
+    #{{ section_id }} .h-container {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    #{{ section_id }} .h-card {
+      padding: 64px 28px;
+      min-height: 340px;
+    }
+    #{{ section_id }} .h-card-label {
+      margin-bottom: 28px;
+    }
+    #{{ section_id }} .h-heading {
+      margin-bottom: 18px;
+    }
+    #{{ section_id }} .h-desc {
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+    #{{ section_id }} .h-button {
+      padding: 16px 28px;
+    }
+  }
+</style>
+
+<section id="{{ section_id }}">
+  <div class="h-container">
+
+    <div class="h-card">
+      {%- if section.settings.card_label != blank -%}
+        <div class="h-card-label">{{ section.settings.card_label }}</div>
+      {%- endif -%}
+      {%- if section.settings.card_quote != blank -%}
+        <p class="h-card-quote">{{ section.settings.card_quote }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="h-content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="h-desc">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="h-button">
+          {{ section.settings.button_text }}
+          <svg class="h-button-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Personalisert hero",
+  "tag": "section",
+  "class": "section-personal-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Venstre kort"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Produktbilde (valgfritt)",
+      "info": "Hvis du laster opp bilde, vises det som bakgrunn i kortet"
+    },
+    {
+      "type": "text",
+      "id": "card_label",
+      "label": "Liten etikett",
+      "default": "PRODUKTBILDE – BROWNIE SLAB"
+    },
+    {
+      "type": "textarea",
+      "id": "card_quote",
+      "label": "Sitat i kortet",
+      "default": "\"Gratulerer med dagen, Mia ♥\""
+    },
+    {
+      "type": "header",
+      "content": "Høyre innhold"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tittel",
+      "default": "Fordi noen fortjener mer enn en blomsterbukett"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Beskrivelse",
+      "default": "Skriv navnet, datoen, vitsen bare dere to kjenner. Vi baker det inn 🤎"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Knapp tekst",
+      "default": "Bestill personalisert slab"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Knapp lenke"
+    },
+    {
+      "type": "header",
+      "content": "Farger"
+    },
+    {
+      "type": "color",
+      "id": "burgundy_color",
+      "label": "Burgunder",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "color",
+      "id": "cream_color",
+      "label": "Krem bakgrunn",
+      "default": "#F7F0E3"
+    },
+    {
+      "type": "header",
+      "content": "Avstand"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding topp",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bunn",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Personalisert hero"
+    }
+  ]
+}
+{% endschema %}

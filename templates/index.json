@@ -1,0 +1,306 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "buttons_eL7T9G": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Bestill nå",
+            "button_link_1": "shopify://products/personlig-brownie-med-tekst",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": true
+          }
+        },
+        "text_96PAca": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Gi kundene mer informasjon om bannerbildet/-bildene eller innholdet i malen.",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "buttons_eL7T9G",
+        "text_96PAca"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._02.24.02.png",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "top-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-1",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": false
+      }
+    },
+    "hotpick_LFKcbE": {
+      "type": "hotpick",
+      "blocks": {
+        "card_dMKDpE": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._00.58.26.png",
+            "title": "Bursdagsbrownie",
+            "subtitle": "",
+            "price": "Fra 490 kr",
+            "badge": "",
+            "link": "shopify://products/personlig-brownie-med-tekst"
+          }
+        },
+        "card_Rgfxaj": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._00.59.16.png",
+            "title": "Personaliser Brownie",
+            "subtitle": "",
+            "price": "Fra 490 kr",
+            "badge": "",
+            "link": "shopify://products/personlig-brownie-med-tekst"
+          }
+        },
+        "card_RG8Ayh": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._01.02.01.png",
+            "title": "Bursdagsbrownie",
+            "subtitle": "",
+            "price": "Fra 490 kr",
+            "badge": "",
+            "link": "shopify://products/personlig-brownie-med-tekst"
+          }
+        }
+      },
+      "block_order": [
+        "card_dMKDpE",
+        "card_Rgfxaj",
+        "card_RG8Ayh"
+      ],
+      "name": "Hot Picks",
+      "settings": {
+        "heading": "Våre Brownies 🤎",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "saa_enkelt_er_det_TEnFNN": {
+      "type": "saa-enkelt-er-det",
+      "blocks": {
+        "step_wqThEx": {
+          "type": "step",
+          "settings": {
+            "title": "Velg smak",
+            "text": "Velg blant våre håndlagde smaker."
+          }
+        },
+        "step_peKyHm": {
+          "type": "step",
+          "settings": {
+            "title": "Legg til din tekst",
+            "text": "Personaliser med din egen melding."
+          }
+        },
+        "step_CVmT7N": {
+          "type": "step",
+          "settings": {
+            "title": "Velg levering eller henting",
+            "text": "Sendes med Posten eller hentes hos oss"
+          }
+        }
+      },
+      "block_order": [
+        "step_wqThEx",
+        "step_peKyHm",
+        "step_CVmT7N"
+      ],
+      "name": "Slik fungerer det",
+      "settings": {
+        "heading": "Så enkelt er det",
+        "subheading": "",
+        "title_align": "center",
+        "show_step_numbers": true,
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 80,
+        "padding_bottom": 100
+      }
+    },
+    "personal_heor_Q3nfQP": {
+      "type": "personal-heor",
+      "name": "Personalisert hero",
+      "settings": {
+        "card_image": "shopify://shop_images/IMG_2202_2.jpg",
+        "card_label": "",
+        "card_quote": "\"Gratulerer med dagen, Mia ♥\"",
+        "heading": "Fordi noen fortjener mer enn en blomsterbukett",
+        "description": "Skriv navnet, datoen eller internvitsen. Vi gjør brownien personlig 🤎",
+        "button_text": "Bestill personalisert slab",
+        "button_link": "shopify://products/personlig-brownie-med-tekst",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "review_nezXRW": {
+      "type": "review",
+      "blocks": {
+        "review_tinJkL": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Perfekt vertinnegave! Brownien var både personlig og utrolig god. Den så kjempefin ut på bordet, smakte skikkelig fudgy og alle elsket de. Kommer til å bli bestilt igjen.",
+            "name": "Bisal"
+          }
+        },
+        "review_panekB": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Perfekt gave når man vil gi noe litt personlig, men samtidig lettvint. Brownien smakte utrolig godt og så kjempefin ut.",
+            "name": "Laila"
+          }
+        },
+        "review_PfQhDK": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Innpakningen var så vakker at jeg nesten ikke ville åpne den. Og den smakte helt fantastisk!",
+            "name": "Sara M."
+          }
+        }
+      },
+      "block_order": [
+        "review_tinJkL",
+        "review_panekB",
+        "review_PfQhDK"
+      ],
+      "name": "Kundeanmeldelser",
+      "settings": {
+        "heading": "Hva kundene sier",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "ommeg_NtPBTV": {
+      "type": "ommeg",
+      "disabled": true,
+      "name": "Om grunnlegger",
+      "settings": {
+        "image": "shopify://shop_images/IMG_1593_3_6abcba06-08fa-4cba-9f62-837679b38dd1.jpg",
+        "image_position": "left",
+        "kicker": "Om grunnleggeren",
+        "heading": "Laget med kjærlighet fra Oslo",
+        "body": "<p>Hei, jeg heter Muriam. Browniebit startet på kjøkkenet mitt i Oslo, mellom babysøvn og kaffekopper. Hver slab bakes for hånd, pakkes med omhu, og leveres med din egen beskjed.</p>",
+        "signature": "Muriam",
+        "signature_role": "Grunnlegger",
+        "button_text": "",
+        "button_link": "",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "kontakt_4BhnPU": {
+      "type": "kontakt",
+      "name": "Kontakt oss",
+      "settings": {
+        "kicker": "Kontakt oss",
+        "heading": "Spørsmål om bestilling? Vi svarer raskt.",
+        "subtitle": "Skriv til oss på e-post eller DM oss på Instagram vi svarer innen 24 timer.",
+        "email": "kundeservice@browniebit.no",
+        "instagram_handle": "browniebit.no",
+        "button_text": "Bestill din brownie",
+        "button_link": "shopify://products/personlig-brownie-med-tekst",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "neders_tAXDwT": {
+      "type": "neders",
+      "blocks": {
+        "link_Uznqjc": {
+          "type": "link",
+          "settings": {
+            "label": "Hjem",
+            "link": ""
+          }
+        },
+        "link_WJwzyw": {
+          "type": "link",
+          "settings": {
+            "label": "Bestill",
+            "link": ""
+          }
+        },
+        "link_cYkR6g": {
+          "type": "link",
+          "settings": {
+            "label": "Om oss",
+            "link": ""
+          }
+        },
+        "link_GtERCe": {
+          "type": "link",
+          "settings": {
+            "label": "Kontakt",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_Uznqjc",
+        "link_WJwzyw",
+        "link_cYkR6g",
+        "link_GtERCe"
+      ],
+      "name": "Browniebit footer",
+      "settings": {
+        "brand_name": "Browniebit",
+        "tagline": "Brownies for små og store øyeblikk 🤎",
+        "location": "Org.nr: 936 661 084",
+        "instagram_handle": "browniebit",
+        "tiktok_handle": "browniebit",
+        "newsletter_label": "",
+        "newsletter_title": "Meld deg på nyhetsbrevet",
+        "newsletter_desc": "Nye smaker slippes i begrenset antall. Abonnentene våre får beskjed først.",
+        "newsletter_placeholder": "Din e-post",
+        "newsletter_button": "Bli med",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "hotpick_LFKcbE",
+    "saa_enkelt_er_det_TEnFNN",
+    "personal_heor_Q3nfQP",
+    "review_nezXRW",
+    "ommeg_NtPBTV",
+    "kontakt_4BhnPU",
+    "neders_tAXDwT"
+  ]
+}

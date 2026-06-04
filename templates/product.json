@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_product_LFNHEd": {
+      "type": "main-product",
+      "name": "Browniebit Product",
+      "settings": {
+        "image_mode": "product",
+        "default_preview": "DINTEKSTHER",
+        "show_reviews": true,
+        "review_count": "3",
+        "review_label": "anmeldelser",
+        "size_label": "",
+        "size_value": "",
+        "size_button_text": "",
+        "portions": "",
+        "helper_text": "Maks 7 tegn per rad. La feltene stå tomme hvis du ønsker brownieslab uten personlig tekst.",
+        "cart_button_text": "Legg i handlekurv",
+        "flavor_1_image": "shopify://shop_images/ChatGPT_Image_8._mai_2026_13_11_35.png",
+        "flavor_1_color": "#3f2418",
+        "flavor_2_image": "shopify://shop_images/ChatGPT_Image_8._mai_2026_13_13_03.png",
+        "flavor_2_color": "#c89860",
+        "flavor_3_image": "shopify://shop_images/ChatGPT_Image_8._mai_2026_12_49_45.png",
+        "flavor_3_color": "#8b5e2e",
+        "flavor_4_color": "#5c1a2e",
+        "description_open": true,
+        "ingredients": "<p>Felles base i alle smaker:<br/><strong>HVETEMEL</strong>, sukker, smør (<strong>MELK</strong>), <strong>EGG</strong>, mørk sjokolade fra Cacao Barry (kakaomasse, sukker, kakaosmør, emulgator: <strong>SOYALECITIN</strong>, naturlig vaniljearoma), kakaopulver, salt, bakepulver.</p><p>I tillegg per smak:</p><p>🍫 Sjokolade: melkesjokolade (<strong>MELK</strong>, <strong>SOYA</strong>), hvit sjokolade (<strong>MELK</strong>, <strong>SOYA</strong>), strøssel.</p><p>🍪 Oreo: Oreo (<strong>HVETE</strong>mel, sukker, vegetabilsk olje, kakaopulver, glukose-fruktosesirup, bakepulver, <strong>SOYALECITIN</strong>, salt, vaniljearoma), vaniljekrem.</p><p>🌰 Kinder: Kinder Maxi (sukker, kakaosmør, <strong>MELK</strong>pulver, kakaomasse, magre <strong>MELK</strong>pulver, emulgator: <strong>SOYALECITIN</strong>, vanilje), kinderkrem (<strong>HASSELNØTT</strong>er, melis, hvit sjokolade [<strong>MELK</strong>, <strong>SOYA</strong>]).</p><p><strong>Inneholder:</strong> hvete (gluten), melk, egg og soya. Kinder inneholder også hasselnøtt.</p><p><strong>Kan inneholde spor av:</strong> hasselnøtt og andre nøtter.</p>",
+        "nutrition": "",
+        "storage": "<p><strong>Fyldige og saftige.</strong> Holder seg ferske i opptil 1 uke i romtemperatur. Oppbevar i lufttett boks frem til du skal nyte dem. ⏳</p><p><strong>Trenger du å oppbevare dem lenger?</strong></p><p>❄️ I kjøleskap (lufttett boks) i opptil 2 uker<br/>🧊 I fryser (godt pakket inn) i opptil 1 måned</p><p>For best konsistens og smak: la browniene få romtemperatur før servering. 🥹</p><h3></h3>",
+        "show_trust": true,
+        "trust_1_title": "🇳🇴 Laget i Oslo",
+        "trust_1_subtitle": "Håndlaget hver dag",
+        "trust_2_title": "📦 Levering",
+        "trust_2_subtitle": "Frakt 59 kr",
+        "trust_3_title": "🍫 Fudgy hver gang ",
+        "trust_3_subtitle": "Saftig sentrum, sprø topp"
+      }
+    },
+    "17805485498855c099": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_tTpJ4M": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_tTpJ4M"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main_product_LFNHEd",
+    "17805485498855c099",
+    "related-products"
+  ]
+}

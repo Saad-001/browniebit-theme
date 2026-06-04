@@ -1,0 +1,875 @@
+{%- comment -%}
+==============================================================================
+BROWNIEBIT PRODUCT PAGE — Dawn Theme Section (v2 - Editerbar)
+==============================================================================
+
+OPPDATER FILEN I SHOPIFY:
+1. Edit code → sections → main-product-browniebit.liquid
+2. Slett alt innhold, lim inn HELE denne filen, lagre
+3. Gå til Customize → din browniebit-template
+4. Klikk på "Browniebit Product"-seksjonen i venstre meny
+5. Nå ser du alle innstillinger til høyre:
+   - Bytt mellom produktbilde og live tekst-forhåndsvisning
+   - Endre antall anmeldelser
+   - Endre trust-badges
+   - Endre hjelpetekst
+==============================================================================
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  .bb-product {
+    --burgundy: #5C1A2E;
+    --burgundy-dark: #3D0F1E;
+    --burgundy-deep: #2A0C18;
+    --cream: #F7F0E3;
+    --cream-dark: #EDE3CD;
+    --bb-text: #1A1A1A;
+    --bb-muted: #6B6B6B;
+    --bb-border: #E5E0D5;
+    --gold: #C9A96A;
+
+    font-family: 'DM Sans', sans-serif;
+    color: var(--bb-text);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 48px 60px;
+    line-height: 1.5;
+  }
+  .bb-product * { box-sizing: border-box; }
+
+  .bb-breadcrumbs {
+    font-size: 13.5px;
+    color: var(--bb-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .bb-breadcrumbs a { color: var(--bb-muted); text-decoration: none; }
+  .bb-breadcrumbs a:hover { color: var(--burgundy); }
+  .bb-breadcrumbs .current { color: var(--bb-text); font-weight: 500; }
+
+  .bb-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+  }
+
+  .bb-image-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bb-thumbs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .bb-thumb {
+    width: 78px;
+    height: 78px;
+    border: 1.5px solid var(--bb-border);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .bb-thumb:hover { border-color: var(--burgundy); }
+  .bb-thumb.active { border-color: var(--burgundy); border-width: 2px; }
+  .bb-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bb-image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--cream) 0%, #EFE5CF 100%);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bb-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bb-brownie {
+    width: 65%;
+    aspect-ratio: 1.05 / 1;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.08) 0%, transparent 40%),
+      linear-gradient(135deg, #3F2418 0%, #2D1810 50%, #3F2418 100%);
+    border-radius: 10px;
+    box-shadow:
+      0 25px 60px rgba(60, 20, 20, 0.28),
+      0 8px 20px rgba(60, 20, 20, 0.18);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-2.5deg);
+    padding: 36px 28px;
+  }
+  .bb-brownie::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--cream) 1.5px, transparent 2px),
+      radial-gradient(circle at 82% 24%, var(--gold) 1.5px, transparent 2px),
+      radial-gradient(circle at 22% 78%, var(--cream) 1.5px, transparent 2px),
+      radial-gradient(circle at 73% 82%, var(--gold) 1.5px, transparent 2px),
+      radial-gradient(circle at 48% 12%, var(--cream) 1px, transparent 1.5px),
+      radial-gradient(circle at 92% 58%, var(--gold) 1px, transparent 1.5px),
+      radial-gradient(circle at 8% 52%, var(--cream) 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 45%, var(--gold) 1px, transparent 1.5px);
+    pointer-events: none;
+  }
+  .bb-brownie-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--cream);
+    font-size: clamp(26px, 3.4vw, 40px);
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 1px 2px 3px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 2;
+    word-break: break-word;
+  }
+
+  .bb-details h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+    color: var(--burgundy-deep);
+    line-height: 1.1;
+  }
+
+  .bb-reviews {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+  .bb-stars { color: var(--gold); letter-spacing: 1px; font-size: 15px; }
+  .bb-review-count { color: var(--bb-muted); }
+
+  .bb-price-block { margin-bottom: 20px; }
+  .bb-price {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--burgundy-deep);
+  }
+
+  .bb-selector { margin-bottom: 18px; }
+  .bb-label { font-size: 14px; margin-bottom: 8px; }
+  .bb-label .selected { color: var(--bb-muted); margin-left: 6px; }
+  .bb-size-dimensions {
+    font-size: 11px;
+    color: var(--bb-muted);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .bb-size-options, .bb-flavor-options { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .bb-btn {
+    padding: 13px 22px;
+    border: 1.5px solid var(--bb-border);
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s;
+    color: var(--bb-text);
+  }
+  .bb-btn:hover { border-color: var(--burgundy); }
+  .bb-btn.active { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+
+  .bb-portions {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--burgundy-deep);
+    margin-top: 8px;
+    padding: 8px 14px;
+    background: var(--cream);
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .bb-flavor-btn {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--bb-border);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    padding: 3px;
+    transition: all 0.15s;
+    overflow: hidden;
+  }
+  .bb-flavor-btn:hover { border-color: var(--burgundy); }
+  .bb-flavor-btn.active { border-color: var(--burgundy); border-width: 2px; padding: 2px; }
+
+  .bb-swatch {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bb-swatch-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bb-helper {
+    font-size: 13.5px;
+    color: var(--bb-muted);
+    margin: 10px 0 14px;
+    font-style: italic;
+  }
+
+  .bb-row-input { margin-bottom: 10px; }
+  .bb-input-label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bb-count { font-size: 12px; color: var(--bb-muted); font-weight: 400; }
+
+  .bb-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--bb-border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .bb-input:focus { outline: none; border-color: var(--burgundy); }
+
+  .bb-cart-btn {
+    width: 100%;
+    padding: 17px;
+    background: var(--burgundy);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 14px;
+  }
+  .bb-cart-btn:hover { background: var(--burgundy-dark); }
+  .bb-cart-btn:active { transform: scale(0.99); }
+
+  .bb-trust {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--bb-border);
+    font-size: 12.5px;
+    text-align: center;
+    gap: 10px;
+  }
+  .bb-trust > div { flex: 1; }
+  .bb-trust strong { display: block; margin-bottom: 2px; font-weight: 600; }
+  .bb-trust span { color: var(--bb-muted); font-size: 11.5px; }
+
+  .bb-description {
+    margin-top: 26px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #2A2A2A;
+  }
+  .bb-description p { margin-bottom: 12px; }
+
+  .bb-accordion {
+    margin-top: 0;
+    border-top: 1px solid var(--bb-border);
+  }
+  .bb-accordion details {
+    border-bottom: 1px solid var(--bb-border);
+  }
+  .bb-accordion summary {
+    padding: 16px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--burgundy-deep);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+  .bb-accordion summary::-webkit-details-marker { display: none; }
+  .bb-accordion summary::after {
+    content: '+';
+    font-size: 26px;
+    font-weight: 300;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  .bb-accordion details[open] summary::after {
+    content: '−';
+  }
+  .bb-accordion-content {
+    padding: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #2A2A2A;
+  }
+  .bb-accordion-content p { margin-bottom: 12px; }
+  .bb-accordion-content p:last-child { margin-bottom: 0; }
+  .bb-accordion-content strong { font-weight: 700; color: var(--burgundy-deep); }
+  .bb-accordion-content ul { padding-left: 20px; margin-bottom: 12px; }
+
+  @media (max-width: 900px) {
+    .bb-product { padding: 16px 20px 50px; }
+    .bb-grid { grid-template-columns: 1fr; gap: 28px; }
+    .bb-details h1 { font-size: 30px; }
+    .bb-price { font-size: 26px; }
+    .bb-accordion summary { font-size: 19px; padding: 18px 0; }
+  }
+</style>
+
+<div class="bb-product">
+  <div class="bb-breadcrumbs">
+    <a href="{{ routes.root_url }}">Hjem</a> <span>›</span>
+    <a href="{{ routes.collections_url }}/all">Alle Slabs</a> <span>›</span>
+    <span class="current">{{ product.title }}</span>
+  </div>
+
+  <div class="bb-grid">
+    <div class="bb-image-column">
+    <div class="bb-image-wrapper">
+      {%- if section.settings.image_mode == 'product' and product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 1200 }}"
+             alt="{{ product.title | escape }}"
+             class="bb-product-image"
+             id="bb-main-image"
+             loading="eager">
+      {%- elsif section.settings.image_mode == 'custom' and section.settings.custom_image -%}
+        <img src="{{ section.settings.custom_image | image_url: width: 1200 }}"
+             alt="{{ product.title | escape }}"
+             class="bb-product-image"
+             id="bb-main-image"
+             loading="eager">
+      {%- else -%}
+        <div class="bb-brownie">
+          <div class="bb-brownie-text" id="bb-preview">{{ section.settings.default_preview | newline_to_br }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if product.images.size > 1 -%}
+      <div class="bb-thumbs">
+        {%- for image in product.images -%}
+          <button type="button"
+                  class="bb-thumb {% if forloop.first %}active{% endif %}"
+                  data-img="{{ image | image_url: width: 1200 }}"
+                  aria-label="Vis bilde {{ forloop.index }}">
+            <img src="{{ image | image_url: width: 200 }}" alt="" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    </div>
+
+    <div class="bb-details">
+      <h1>{{ product.title }}</h1>
+
+      {%- if section.settings.show_reviews -%}
+      <div class="bb-reviews">
+        <span class="bb-stars">★★★★★</span>
+        <span class="bb-review-count">({{ section.settings.review_count }} {{ section.settings.review_label }})</span>
+      </div>
+      {%- endif -%}
+
+      {%- assign current_variant = product.selected_or_first_available_variant -%}
+      <div class="bb-price-block">
+        <div class="bb-price" id="bb-price">{{ current_variant.price | money }}</div>
+      </div>
+
+      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="bb-form">
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="id" id="bb-variant-id" value="{{ current_variant.id }}">
+
+        <div class="bb-selector">
+          {%- if section.settings.size_label != blank -%}
+          <div class="bb-label">{{ section.settings.size_label | append: ' :' }} <span class="selected">{{ section.settings.size_value }}</span></div>
+          {%- endif -%}
+          {%- if section.settings.size_button_text != blank -%}
+            <div class="bb-size-options">
+              <button type="button" class="bb-btn active">{{ section.settings.size_button_text }}</button>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.portions != blank -%}
+            <div class="bb-portions">{{ section.settings.portions }}</div>
+          {%- endif -%}
+        </div>
+
+        {%- if product.variants.size > 1 -%}
+        <div class="bb-selector">
+          <div class="bb-label">Smak: <span class="selected" id="bb-flavor-label">{{ current_variant.title }}</span></div>
+          <div class="bb-flavor-options">
+            {% for variant in product.variants %}
+              {%- case forloop.index -%}
+                {%- when 1 -%}
+                  {%- assign swatch_image = section.settings.flavor_1_image -%}
+                  {%- assign swatch_color = section.settings.flavor_1_color -%}
+                {%- when 2 -%}
+                  {%- assign swatch_image = section.settings.flavor_2_image -%}
+                  {%- assign swatch_color = section.settings.flavor_2_color -%}
+                {%- when 3 -%}
+                  {%- assign swatch_image = section.settings.flavor_3_image -%}
+                  {%- assign swatch_color = section.settings.flavor_3_color -%}
+                {%- when 4 -%}
+                  {%- assign swatch_image = section.settings.flavor_4_image -%}
+                  {%- assign swatch_color = section.settings.flavor_4_color -%}
+                {%- else -%}
+                  {%- assign swatch_image = nil -%}
+                  {%- assign swatch_color = '#3F2418' -%}
+              {%- endcase -%}
+              <button type="button"
+                      class="bb-flavor-btn {% if variant.id == current_variant.id %}active{% endif %}"
+                      data-variant-id="{{ variant.id }}"
+                      data-flavor="{{ variant.title | escape }}"
+                      data-price="{{ variant.price | money }}"
+                      data-color="{{ swatch_color }}"
+                      title="{{ variant.title | escape }}"
+                      aria-label="Velg smak {{ variant.title | escape }}">
+                {%- if swatch_image -%}
+                  <img src="{{ swatch_image | image_url: width: 120 }}" alt="{{ variant.title | escape }}" class="bb-swatch-img" loading="lazy">
+                {%- else -%}
+                  <div class="bb-swatch" style="background: linear-gradient(135deg, {{ swatch_color }} 0%, {{ swatch_color | color_darken: 25 }} 100%);"></div>
+                {%- endif -%}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+        {%- endif -%}
+
+        <p class="bb-helper">{{ section.settings.helper_text }}</p>
+
+        <div class="bb-row-input">
+          <label class="bb-input-label" for="bb-row1">
+            <span>1. rad (maks 7 tegn)</span>
+            <span class="bb-count"><span id="bb-count1">0</span>/7</span>
+          </label>
+          <input type="text" name="properties[Rad 1]" id="bb-row1" maxlength="7" placeholder="F.eks. MAMMA" class="bb-input">
+        </div>
+
+        <div class="bb-row-input">
+          <label class="bb-input-label" for="bb-row2">
+            <span>2. rad (maks 7 tegn)</span>
+            <span class="bb-count"><span id="bb-count2">0</span>/7</span>
+          </label>
+          <input type="text" name="properties[Rad 2]" id="bb-row2" maxlength="7" placeholder="F.eks. 30 ÅR" class="bb-input">
+        </div>
+
+        <div class="bb-row-input">
+          <label class="bb-input-label" for="bb-row3">
+            <span>3. rad (maks 7 tegn)</span>
+            <span class="bb-count"><span id="bb-count3">0</span>/7</span>
+          </label>
+          <input type="text" name="properties[Rad 3]" id="bb-row3" maxlength="7" placeholder="(valgfri)" class="bb-input">
+        </div>
+
+        <button type="submit" class="bb-cart-btn" id="bb-cart-btn">{{ section.settings.cart_button_text }} – {{ current_variant.price | money }}</button>
+      </form>
+
+      {%- if section.settings.show_trust -%}
+      <div class="bb-trust">
+        <div><strong>{{ section.settings.trust_1_title }}</strong><span>{{ section.settings.trust_1_subtitle }}</span></div>
+        <div><strong>{{ section.settings.trust_2_title }}</strong><span>{{ section.settings.trust_2_subtitle }}</span></div>
+        <div><strong>{{ section.settings.trust_3_title }}</strong><span>{{ section.settings.trust_3_subtitle }}</span></div>
+      </div>
+      {%- endif -%}
+
+      <div class="bb-accordion">
+        {%- if product.description != blank -%}
+          <details {% if section.settings.description_open %}open{% endif %}>
+            <summary>Beskrivelse</summary>
+            <div class="bb-accordion-content">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+
+        {%- if section.settings.ingredients != blank -%}
+          <details>
+            <summary>Ingredienser og allergener</summary>
+            <div class="bb-accordion-content">{{ section.settings.ingredients }}</div>
+          </details>
+        {%- endif -%}
+
+        {%- if section.settings.nutrition != blank -%}
+          <details>
+            <summary>Næringsinnhold per 100 g</summary>
+            <div class="bb-accordion-content">{{ section.settings.nutrition }}</div>
+          </details>
+        {%- endif -%}
+
+        {%- if section.settings.storage != blank -%}
+          <details>
+            <summary>Holdbarhet og oppbevaring</summary>
+            <div class="bb-accordion-content">{{ section.settings.storage }}</div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const rows = [
+      document.getElementById('bb-row1'),
+      document.getElementById('bb-row2'),
+      document.getElementById('bb-row3')
+    ];
+    const counts = [
+      document.getElementById('bb-count1'),
+      document.getElementById('bb-count2'),
+      document.getElementById('bb-count3')
+    ];
+    const preview = document.getElementById('bb-preview');
+    const variantIdInput = document.getElementById('bb-variant-id');
+    const flavorLabel = document.getElementById('bb-flavor-label');
+    const priceEl = document.getElementById('bb-price');
+    const cartBtn = document.getElementById('bb-cart-btn');
+    const cartBtnLabel = {{ section.settings.cart_button_text | json }};
+    const brownie = document.querySelector('.bb-brownie');
+    const defaultPreview = preview ? preview.innerHTML : '';
+
+    function updatePreview() {
+      const values = rows.map(r => r ? r.value : '');
+      values.forEach((v, i) => {
+        if (counts[i]) counts[i].textContent = v.length;
+      });
+
+      if (preview) {
+        const filled = values.filter(v => v.trim());
+        if (filled.length > 0) {
+          preview.innerHTML = filled.map(v => v.toUpperCase()).join('<br>');
+        } else {
+          preview.innerHTML = defaultPreview;
+        }
+      }
+    }
+    rows.forEach(r => r && r.addEventListener('input', updatePreview));
+
+    document.querySelectorAll('.bb-flavor-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.bb-flavor-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        if (variantIdInput) variantIdInput.value = this.dataset.variantId;
+        if (flavorLabel) flavorLabel.textContent = this.dataset.flavor;
+        if (priceEl) priceEl.textContent = this.dataset.price;
+        if (cartBtn) cartBtn.textContent = cartBtnLabel + ' – ' + this.dataset.price;
+
+        if (brownie && this.dataset.color) {
+          const c = this.dataset.color;
+          brownie.style.background = 'radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.1) 0%, transparent 40%), linear-gradient(135deg, ' + c + ' 0%, ' + c + ' 50%, ' + c + ' 100%)';
+        }
+      });
+    });
+
+    // Thumbnail click → swap main image
+    document.querySelectorAll('.bb-thumb').forEach(thumb => {
+      thumb.addEventListener('click', function() {
+        const newSrc = this.dataset.img;
+        const mainImg = document.getElementById('bb-main-image');
+        if (mainImg && newSrc) mainImg.src = newSrc;
+        document.querySelectorAll('.bb-thumb').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Browniebit Product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Bilde"
+    },
+    {
+      "type": "select",
+      "id": "image_mode",
+      "label": "Hva skal vises som bilde?",
+      "options": [
+        { "value": "preview", "label": "Live tekst-forhåndsvisning (CSS-brownie)" },
+        { "value": "product", "label": "Produktbilde fra Shopify" },
+        { "value": "custom", "label": "Eget bilde (last opp under)" }
+      ],
+      "default": "preview",
+      "info": "Live forhåndsvisning oppdaterer seg når kunden skriver i tekstfeltene. Produktbilde gir et statisk fotografi."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_image",
+      "label": "Eget bilde (kun hvis 'Eget bilde' er valgt over)"
+    },
+    {
+      "type": "text",
+      "id": "default_preview",
+      "label": "Standard tekst i forhåndsvisning",
+      "default": "DIN\nTEKST\nHER",
+      "info": "Vises på browniebilen før kunden skriver noe. Bruk Enter/linjeskift mellom rader."
+    },
+    {
+      "type": "header",
+      "content": "Anmeldelser"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Vis stjerner og anmeldelser",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Antall anmeldelser",
+      "default": "127"
+    },
+    {
+      "type": "text",
+      "id": "review_label",
+      "label": "Tekst etter tallet",
+      "default": "anmeldelser"
+    },
+    {
+      "type": "header",
+      "content": "Størrelse-info"
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Etikett",
+      "default": "Størrelse"
+    },
+    {
+      "type": "text",
+      "id": "size_value",
+      "label": "Verdi",
+      "default": "20 × 20 cm"
+    },
+    {
+      "type": "text",
+      "id": "size_button_text",
+      "label": "Knapp-tekst (la stå tomt for å skjule)",
+      "default": "Brownieslab"
+    },
+    {
+      "type": "text",
+      "id": "portions",
+      "label": "Porsjoner-info (under knappen)",
+      "default": "🍫 Gir 12 store biter eller 16 mindre",
+      "info": "Vises som tydelig badge under størrelse-knappen. La stå tomt for å skjule."
+    },
+    {
+      "type": "header",
+      "content": "Tekstfelt og handlekurv"
+    },
+    {
+      "type": "text",
+      "id": "helper_text",
+      "label": "Hjelpetekst over tekstfeltene",
+      "default": "Maks 7 tegn per rad. La feltene stå tomme hvis du ønsker brownieslab uten personlig tekst."
+    },
+    {
+      "type": "text",
+      "id": "cart_button_text",
+      "label": "Tekst på handlekurv-knapp",
+      "default": "Legg i handlekurv"
+    },
+    {
+      "type": "header",
+      "content": "Smak-bilder og farger"
+    },
+    {
+      "type": "paragraph",
+      "content": "Last opp bilde per smak for å vise produktbilder i stedet for fargefirkanter. Hvis du ikke laster opp bilde, vises fargen i stedet."
+    },
+    {
+      "type": "image_picker",
+      "id": "flavor_1_image",
+      "label": "Smak 1 — bilde (Sjokolade)"
+    },
+    {
+      "type": "color",
+      "id": "flavor_1_color",
+      "label": "Smak 1 — farge (fallback)",
+      "default": "#3F2418"
+    },
+    {
+      "type": "image_picker",
+      "id": "flavor_2_image",
+      "label": "Smak 2 — bilde (Biscoff)"
+    },
+    {
+      "type": "color",
+      "id": "flavor_2_color",
+      "label": "Smak 2 — farge (fallback)",
+      "default": "#C89860"
+    },
+    {
+      "type": "image_picker",
+      "id": "flavor_3_image",
+      "label": "Smak 3 — bilde (Kinder Bueno)"
+    },
+    {
+      "type": "color",
+      "id": "flavor_3_color",
+      "label": "Smak 3 — farge (fallback)",
+      "default": "#8B5E2E"
+    },
+    {
+      "type": "image_picker",
+      "id": "flavor_4_image",
+      "label": "Smak 4 — bilde (valgfri)"
+    },
+    {
+      "type": "color",
+      "id": "flavor_4_color",
+      "label": "Smak 4 — farge (fallback)",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "header",
+      "content": "Produktinfo (accordion)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Beskrivelse hentes fra produktets beskrivelse i Admin. Ingredienser og allergener er lovpålagt for matsalg på nett i Norge."
+    },
+    {
+      "type": "checkbox",
+      "id": "description_open",
+      "label": "Åpne 'Beskrivelse' som standard",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "ingredients",
+      "label": "Ingredienser og allergener",
+      "info": "Allergener må fremheves med fet skrift (B-knappen). Påkrevd ifølge Mattilsynet."
+    },
+    {
+      "type": "richtext",
+      "id": "nutrition",
+      "label": "Næringsinnhold per 100 g",
+      "info": "Energi, fett, karbohydrater, sukker, protein, salt."
+    },
+    {
+      "type": "richtext",
+      "id": "storage",
+      "label": "Holdbarhet og oppbevaring"
+    },
+    {
+      "type": "header",
+      "content": "Trust-badges (under handlekurv)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Vis trust-rad",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_1_title",
+      "label": "Badge 1 — tittel",
+      "default": "🇳🇴 Laget i Oslo"
+    },
+    {
+      "type": "text",
+      "id": "trust_1_subtitle",
+      "label": "Badge 1 — undertekst",
+      "default": "Håndlaget hver uke"
+    },
+    {
+      "type": "text",
+      "id": "trust_2_title",
+      "label": "Badge 2 — tittel",
+      "default": "📦 Posten"
+    },
+    {
+      "type": "text",
+      "id": "trust_2_subtitle",
+      "label": "Badge 2 — undertekst",
+      "default": "Frakt 52 kr"
+    },
+    {
+      "type": "text",
+      "id": "trust_3_title",
+      "label": "Badge 3 — tittel",
+      "default": "🍫 Cacao Barry"
+    },
+    {
+      "type": "text",
+      "id": "trust_3_subtitle",
+      "label": "Badge 3 — undertekst",
+      "default": "Premium sjokolade"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Browniebit Product",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,315 @@
+{%- liquid
+  assign burgundy = section.settings.burgundy_color
+  assign cream = section.settings.cream_color
+  assign accent = burgundy | color_modify: 'alpha', 0.08
+  assign muted = burgundy | color_modify: 'alpha', 0.65
+  assign section_id = 'steps-' | append: section.id
+-%}
+
+<style>
+  #{{ section_id }} {
+    background: {{ cream }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  #{{ section_id }} .s-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  #{{ section_id }} .s-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    color: {{ burgundy }};
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+    text-align: {{ section.settings.title_align }};
+  }
+  #{{ section_id }} .s-subtitle {
+    font-size: 16px;
+    color: {{ muted }};
+    margin: 0 0 48px;
+    text-align: {{ section.settings.title_align }};
+    max-width: 580px;
+    {% if section.settings.title_align == 'center' %}margin-left: auto; margin-right: auto;{% endif %}
+  }
+  #{{ section_id }} .s-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+    gap: 20px;
+  }
+  #{{ section_id }} .s-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #{{ section_id }} .s-card:hover { transform: translateY(-4px); }
+  #{{ section_id }} .s-icon-wrap {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    background: {{ accent }};
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #{{ section_id }} .s-step-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: {{ muted }};
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  #{{ section_id }} .s-card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: {{ burgundy }};
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  #{{ section_id }} .s-card-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: {{ muted }};
+    margin: 0;
+  }
+  @media (max-width: 749px) {
+    #{{ section_id }} .s-container { padding: 0; }
+    #{{ section_id }} .s-title,
+    #{{ section_id }} .s-subtitle { padding: 0 20px; }
+    #{{ section_id }} .s-subtitle { margin-bottom: 32px; }
+    #{{ section_id }} .s-grid {
+      display: flex;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding: 4px 20px 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #{{ section_id }} .s-grid::-webkit-scrollbar { display: none; }
+    #{{ section_id }} .s-card {
+      flex: 0 0 78%;
+      scroll-snap-align: center;
+      padding: 32px 22px;
+      border-radius: 16px;
+    }
+    #{{ section_id }} .s-card:first-child { scroll-snap-align: start; }
+    #{{ section_id }} .s-card:last-child { scroll-snap-align: end; }
+    #{{ section_id }} .s-icon-wrap {
+      width: 64px; height: 64px; margin-bottom: 18px; border-radius: 14px;
+    }
+    #{{ section_id }} .s-card-title { font-size: 19px; }
+    #{{ section_id }} .s-card-text { font-size: 14px; }
+  }
+  @media (min-width: 750px) and (max-width: 1024px) {
+    #{{ section_id }} .s-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<section id="{{ section_id }}">
+  <div class="s-container">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="s-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <p class="s-subtitle">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="s-grid">
+      {% for block in section.blocks %}
+        <div class="s-card" {{ block.shopify_attributes }}>
+          <div class="s-icon-wrap">
+
+            {% if forloop.index == 1 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"/>
+              <circle cx="8.5" cy="8.5" r="0.6" fill="{{ burgundy }}"/>
+              <circle cx="15" cy="14" r="0.6" fill="{{ burgundy }}"/>
+              <circle cx="10" cy="14" r="0.6" fill="{{ burgundy }}"/>
+              <circle cx="14" cy="9" r="0.6" fill="{{ burgundy }}"/>
+              <circle cx="7" cy="12" r="0.6" fill="{{ burgundy }}"/>
+            </svg>
+            {% endif %}
+
+            {% if forloop.index == 2 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 7V4h16v3"/>
+              <path d="M12 4v16"/>
+              <path d="M9 20h6"/>
+            </svg>
+            {% endif %}
+
+            {% if forloop.index == 3 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 8L12 3 3 8v8l9 5 9-5V8z"/>
+              <path d="M3 8l9 5 9-5"/>
+              <path d="M12 13v8"/>
+              <path d="M16.5 5.5L7.5 10.5"/>
+            </svg>
+            {% endif %}
+
+            {% if forloop.index == 4 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            {% endif %}
+
+            {% if forloop.index == 5 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/>
+              <path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/>
+            </svg>
+            {% endif %}
+
+            {% if forloop.index == 6 %}
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+            </svg>
+            {% endif %}
+
+          </div>
+
+          {% if section.settings.show_step_numbers %}
+            <div class="s-step-num">Steg {{ forloop.index }}</div>
+          {% endif %}
+
+          <h3 class="s-card-title">{{ block.settings.title }}</h3>
+
+          {% if block.settings.text != blank %}
+            <p class="s-card-text">{{ block.settings.text }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Slik fungerer det",
+  "tag": "section",
+  "class": "section-steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tittel",
+      "default": "Så enkelt er det"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Undertittel"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "Tittel justering",
+      "options": [
+        { "value": "left", "label": "Venstre" },
+        { "value": "center", "label": "Midtstilt" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_step_numbers",
+      "label": "Vis 'Steg 1, Steg 2...'",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Ikoner kommer automatisk: 1=Cookie, 2=T, 3=Pakke, 4=Hjerte, 5=Sparkle, 6=Stjerne"
+    },
+    {
+      "type": "color",
+      "id": "burgundy_color",
+      "label": "Burgunder",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "color",
+      "id": "cream_color",
+      "label": "Krem bakgrunn",
+      "default": "#F7F0E3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding topp",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bunn",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Steg",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tittel",
+          "default": "Velg smak"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Beskrivelse",
+          "default": "Velg blant våre håndlagde smaker."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slik fungerer det",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Velg smak",
+            "text": "Velg blant våre håndlagde smaker."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Legg til din tekst",
+            "text": "Personaliser med din egen melding."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Velg levering eller henting",
+            "text": "Sendes med Posten eller hentes hos oss."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

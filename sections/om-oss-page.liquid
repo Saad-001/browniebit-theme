@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om oss — Browniebit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #5C1A2E;
+      --burgundy-soft: #6B4A52;
+      --cream: #F7F0E3;
+      --portrait-bg: #DCC8CB;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background: var(--cream);
+      color: var(--burgundy);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.875rem;
+      color: var(--burgundy);
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 2.5rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .eyebrow.center { justify-content: center; }
+
+    .founder-hero {
+      padding: 7rem 2.5rem 6rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .portrait {
+      aspect-ratio: 4/5;
+      background: var(--portrait-bg);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--burgundy-soft);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(92, 26, 46, 0.08));
+    }
+
+    .founder-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+      line-height: 1.02;
+      margin: 1.75rem 0 2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .founder-text p {
+      font-size: 1.0625rem;
+      max-width: 30rem;
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+
+    .signature {
+      border-top: 1px solid var(--burgundy);
+      padding-top: 1.25rem;
+      margin-top: 2.5rem;
+      max-width: 14rem;
+    }
+
+    .signature .name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.625rem;
+      font-weight: 500;
+    }
+
+    .signature .role {
+      font-size: 0.8125rem;
+      color: var(--burgundy-soft);
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    .cta {
+      padding: 6rem 2.5rem 9rem;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin: 1.5rem 0 1rem;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .cta p {
+      color: var(--burgundy-soft);
+      font-size: 1.0625rem;
+      max-width: 32rem;
+      margin: 0 auto 2.5rem;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 1.125rem 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      border: 1px solid var(--burgundy);
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--burgundy);
+      letter-spacing: 0.22em;
+    }
+
+    @media (max-width: 900px) {
+      .founder-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .founder-hero, .cta {
+        padding: 4.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="founder-hero">
+    <div class="founder-grid">
+      <div class="portrait">PORTRETTBILDE</div>
+      <div class="founder-text">
+        <span class="eyebrow">Om grunnleggeren</span>
+        <h1>Laget med kjærlighet fra Oslo</h1>
+        <p>Hei, jeg heter Muriam og jeg står bak Browniebit. Jeg ville lage en browniegave som føles like spesiell utenpå som innenfor.</p>
+        <p>Hver eske bakes i små serier i Oslo, pakkes med omtanke og leveres med din personlige hilsen. Premium ingredienser, ekte sjokolade, og en idé om at små øyeblikk fortjener noe litt ekstra. 🤎</p>
+        <div class="signature">
+          <div class="name">Muriam</div>
+          <div class="role">Grunnlegger</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <span class="eyebrow center">Klar for å sende lykke?</span>
+    <h2>Velg din browniebit</h2>
+    <p>Bestill i dag og send en personlig hilsen til noen som fortjener det.</p>
+    <a href="/collections/brownies" class="button">Se brownies</a>
+  </section>
+
+</body>
+</html>

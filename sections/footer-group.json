@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "neders_QVfiep": {
+      "type": "neders",
+      "blocks": {
+        "link_hDATiy": {
+          "type": "link",
+          "settings": {
+            "label": "Hjem",
+            "link": ""
+          }
+        },
+        "link_YnzCDC": {
+          "type": "link",
+          "settings": {
+            "label": "Bestill",
+            "link": ""
+          }
+        },
+        "link_6eTdFG": {
+          "type": "link",
+          "settings": {
+            "label": "Om oss",
+            "link": ""
+          }
+        },
+        "link_3WyEgj": {
+          "type": "link",
+          "settings": {
+            "label": "Kontakt",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_hDATiy",
+        "link_YnzCDC",
+        "link_6eTdFG",
+        "link_3WyEgj"
+      ],
+      "name": "Browniebit footer",
+      "settings": {
+        "brand_name": "Browniebit",
+        "tagline": "Brownies for små og store øyeblikk 🤎",
+        "location": "Org.nr: 936 661 084",
+        "instagram_handle": "browniebit",
+        "tiktok_handle": "browniebit",
+        "newsletter_label": "",
+        "newsletter_title": "Meld deg på nyhetsbrevet",
+        "newsletter_desc": "Nye smaker slippes i begrenset antall. Abonnentene våre får beskjed først.",
+        "newsletter_placeholder": "Din e-post",
+        "newsletter_button": "Bli med",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "neders_QVfiep",
+    "footer"
+  ]
+}
