@@ -67,28 +67,123 @@ OPPDATER FILEN I SHOPIFY:
   .bb-image-column {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+  }
+
+  /* ---- Media gallery slider ---- */
+  .bb-gallery {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--cream) 0%, #EFE5CF 100%);
+    border: 1px solid var(--bb-border);
+    box-shadow: 0 18px 44px rgba(60, 20, 20, 0.10), 0 4px 12px rgba(60, 20, 20, 0.06);
+  }
+  .bb-slides {
+    display: flex;
+    aspect-ratio: 1;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .bb-slides::-webkit-scrollbar { display: none; }
+  .bb-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 1;
+  }
+  .bb-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bb-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--bb-border);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    color: var(--burgundy-deep);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    z-index: 2;
+  }
+  .bb-gallery-arrow svg { display: block; width: 18px; height: 18px; }
+  .bb-gallery:hover .bb-gallery-arrow { opacity: 1; }
+  .bb-gallery-arrow:hover { background: #fff; border-color: var(--burgundy); }
+  .bb-prev { left: 14px; }
+  .bb-next { right: 14px; }
+
+  .bb-gallery-dots {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    justify-content: center;
+    gap: 7px;
+    z-index: 2;
+  }
+  .bb-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease, border-radius 0.25s ease;
+  }
+  .bb-dot.active {
+    width: 22px;
+    border-radius: 5px;
+    background: var(--burgundy);
   }
 
   .bb-thumbs {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
   }
+  .bb-thumbs::-webkit-scrollbar { display: none; }
 
   .bb-thumb {
-    width: 78px;
-    height: 78px;
-    border: 1.5px solid var(--bb-border);
-    border-radius: 4px;
+    flex: 0 0 auto;
+    width: 74px;
+    height: 74px;
+    border: 1px solid var(--bb-border);
+    border-radius: 6px;
     cursor: pointer;
     padding: 0;
     background: #fff;
     overflow: hidden;
-    transition: border-color 0.15s;
+    position: relative;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
-  .bb-thumb:hover { border-color: var(--burgundy); }
-  .bb-thumb.active { border-color: var(--burgundy); border-width: 2px; }
+  .bb-thumb:hover {
+    border-color: var(--burgundy);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(92, 26, 46, 0.12);
+  }
+  .bb-thumb.active {
+    border-color: var(--burgundy);
+    box-shadow: inset 0 0 0 2px var(--burgundy);
+  }
   .bb-thumb img {
     width: 100%;
     height: 100%;
@@ -100,18 +195,31 @@ OPPDATER FILEN I SHOPIFY:
     position: relative;
     aspect-ratio: 1;
     background: linear-gradient(135deg, var(--cream) 0%, #EFE5CF 100%);
-    border-radius: 6px;
+    border: 1px solid var(--bb-border);
+    border-radius: 8px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 18px 44px rgba(60, 20, 20, 0.10), 0 4px 12px rgba(60, 20, 20, 0.06);
+  }
+  .bb-image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    pointer-events: none;
   }
 
   .bb-product-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
+  .bb-image-wrapper:hover .bb-product-image { transform: scale(1.06); }
 
   .bb-brownie {
     width: 65%;
@@ -410,6 +518,21 @@ OPPDATER FILEN I SHOPIFY:
     .bb-price { font-size: 26px; }
     .bb-accordion summary { font-size: 19px; padding: 18px 0; }
     .bb-breadcrumbs { font-size: 12.5px; margin-bottom: 16px; }
+    .bb-image-wrapper { border-radius: 8px; }
+
+    /* Full-bleed swipe gallery — no thumbnails, dots instead */
+    .bb-gallery {
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      box-shadow: none;
+      margin-left: -20px;
+      margin-right: -20px;
+      width: calc(100% + 40px);
+    }
+    .bb-thumbs { display: none; }
+    .bb-gallery-arrow { display: none; }
+    .bb-gallery-dots { display: flex; }
   }
 
   @media (max-width: 420px) {
@@ -427,42 +550,66 @@ OPPDATER FILEN I SHOPIFY:
 
   <div class="bb-grid">
     <div class="bb-image-column">
-    <div class="bb-image-wrapper">
-      {%- if section.settings.image_mode == 'product' and product.featured_image -%}
-        <img src="{{ product.featured_image | image_url: width: 1200 }}"
-             alt="{{ product.title | escape }}"
-             class="bb-product-image"
-             id="bb-main-image"
-             width="{{ product.featured_image.width }}"
-             height="{{ product.featured_image.height }}"
-             loading="eager">
+      {%- if section.settings.image_mode == 'product' and product.images.size > 0 -%}
+        <div class="bb-gallery" data-gallery>
+          <div class="bb-slides" id="bb-slides">
+            {%- for image in product.images -%}
+              <div class="bb-slide" data-image-id="{{ image.id }}">
+                <img src="{{ image | image_url: width: 1200 }}"
+                     alt="{{ image.alt | default: product.title | escape }}"
+                     class="bb-slide-img"
+                     width="{{ image.width }}"
+                     height="{{ image.height }}"
+                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+              </div>
+            {%- endfor -%}
+          </div>
+          {%- if product.images.size > 1 -%}
+            <button type="button" class="bb-gallery-arrow bb-prev" aria-label="Forrige bilde">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="bb-gallery-arrow bb-next" aria-label="Neste bilde">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="bb-gallery-dots" id="bb-dots">
+              {%- for image in product.images -%}
+                <button type="button" class="bb-dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Gå til bilde {{ forloop.index }}"></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="bb-thumbs" id="bb-thumbs">
+            {%- for image in product.images -%}
+              <button type="button"
+                      class="bb-thumb {% if forloop.first %}active{% endif %}"
+                      data-index="{{ forloop.index0 }}"
+                      data-image-id="{{ image.id }}"
+                      aria-label="Vis bilde {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 200 }}" alt="" width="200" height="{{ 200 | divided_by: image.aspect_ratio | round }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
       {%- elsif section.settings.image_mode == 'custom' and section.settings.custom_image -%}
-        <img src="{{ section.settings.custom_image | image_url: width: 1200 }}"
-             alt="{{ product.title | escape }}"
-             class="bb-product-image"
-             id="bb-main-image"
-             width="{{ section.settings.custom_image.width }}"
-             height="{{ section.settings.custom_image.height }}"
-             loading="eager">
+        <div class="bb-image-wrapper">
+          <img src="{{ section.settings.custom_image | image_url: width: 1200 }}"
+               alt="{{ product.title | escape }}"
+               class="bb-product-image"
+               width="{{ section.settings.custom_image.width }}"
+               height="{{ section.settings.custom_image.height }}"
+               loading="eager">
+        </div>
+
       {%- else -%}
-        <div class="bb-brownie">
-          <div class="bb-brownie-text" id="bb-preview">{{ section.settings.default_preview | newline_to_br }}</div>
+        <div class="bb-image-wrapper">
+          <div class="bb-brownie">
+            <div class="bb-brownie-text" id="bb-preview">{{ section.settings.default_preview | newline_to_br }}</div>
+          </div>
         </div>
       {%- endif -%}
-    </div>
-
-    {%- if product.images.size > 1 -%}
-      <div class="bb-thumbs">
-        {%- for image in product.images -%}
-          <button type="button"
-                  class="bb-thumb {% if forloop.first %}active{% endif %}"
-                  data-img="{{ image | image_url: width: 1200 }}"
-                  aria-label="Vis bilde {{ forloop.index }}">
-            <img src="{{ image | image_url: width: 200 }}" alt="" width="200" height="{{ 200 | divided_by: image.aspect_ratio | round }}" loading="lazy">
-          </button>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
     </div>
 
     <div class="bb-details">
@@ -531,6 +678,9 @@ OPPDATER FILEN I SHOPIFY:
                       data-flavor="{{ variant.title | escape }}"
                       data-price="{{ variant.price | money }}"
                       data-color="{{ swatch_color }}"
+                      {%- if variant.featured_image %}
+                      data-variant-image-id="{{ variant.featured_image.id }}"
+                      {%- endif %}
                       title="{{ variant.title | escape }}"
                       aria-label="Velg smak {{ variant.title | escape }}">
                 {%- if swatch_image -%}
@@ -656,6 +806,64 @@ OPPDATER FILEN I SHOPIFY:
     const cartBtnLabel = {{ section.settings.cart_button_text | json }};
     const brownie = document.querySelector('.bb-brownie');
     const defaultPreview = preview ? preview.innerHTML : '';
+    // ---- Media gallery slider ----
+    const slidesEl = document.getElementById('bb-slides');
+    const galleryThumbs = document.querySelectorAll('#bb-thumbs .bb-thumb');
+    const galleryDots = document.querySelectorAll('#bb-dots .bb-dot');
+
+    function setActiveSlide(index) {
+      galleryThumbs.forEach(t => t.classList.toggle('active', +t.dataset.index === index));
+      galleryDots.forEach(d => d.classList.toggle('active', +d.dataset.index === index));
+      // keep the active thumbnail in view within its scroll rail
+      const activeThumb = galleryThumbs[index];
+      if (activeThumb && activeThumb.scrollIntoView) {
+        activeThumb.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+    function currentSlide() {
+      if (!slidesEl || !slidesEl.clientWidth) return 0;
+      return Math.round(slidesEl.scrollLeft / slidesEl.clientWidth);
+    }
+    function goToSlide(index) {
+      if (!slidesEl) return;
+      const max = slidesEl.children.length - 1;
+      index = Math.max(0, Math.min(index, max));
+      slidesEl.scrollTo({ left: index * slidesEl.clientWidth, behavior: 'smooth' });
+      setActiveSlide(index);
+    }
+    function goToImageId(imageId) {
+      if (!slidesEl || imageId == null || imageId === '') return;
+      const slides = Array.from(slidesEl.children);
+      const idx = slides.findIndex(s => s.dataset.imageId === String(imageId));
+      if (idx >= 0) goToSlide(idx);
+    }
+
+    if (slidesEl) {
+      let scrollTimer;
+      slidesEl.addEventListener('scroll', function() {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => setActiveSlide(currentSlide()), 60);
+      }, { passive: true });
+
+      galleryThumbs.forEach(t => t.addEventListener('click', () => goToSlide(+t.dataset.index)));
+      galleryDots.forEach(d => d.addEventListener('click', () => goToSlide(+d.dataset.index)));
+
+      const prevBtn = document.querySelector('.bb-prev');
+      const nextBtn = document.querySelector('.bb-next');
+      if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide() - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide() + 1));
+
+      // On load, open on the selected variant's image (if it has one)
+      const activeFlavor = document.querySelector('.bb-flavor-btn.active');
+      const initialId = activeFlavor && activeFlavor.dataset.variantImageId;
+      if (initialId) {
+        const idx = Array.from(slidesEl.children).findIndex(s => s.dataset.imageId === String(initialId));
+        if (idx > 0) {
+          slidesEl.scrollLeft = idx * slidesEl.clientWidth; // instant, no animation
+          setActiveSlide(idx);
+        }
+      }
+    }
 
     function updatePreview() {
       const values = rows.map(r => r ? r.value : '');
@@ -687,6 +895,11 @@ OPPDATER FILEN I SHOPIFY:
           const c = this.dataset.color;
           brownie.style.background = 'radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.1) 0%, transparent 40%), linear-gradient(135deg, ' + c + ' 0%, ' + c + ' 50%, ' + c + ' 100%)';
         }
+
+        // If this variant has its own image, slide the gallery to it
+        if (this.dataset.variantImageId) {
+          goToImageId(this.dataset.variantImageId);
+        }
       });
     });
 
@@ -706,16 +919,6 @@ OPPDATER FILEN I SHOPIFY:
       });
     });
 
-    // Thumbnail click → swap main image
-    document.querySelectorAll('.bb-thumb').forEach(thumb => {
-      thumb.addEventListener('click', function() {
-        const newSrc = this.dataset.img;
-        const mainImg = document.getElementById('bb-main-image');
-        if (mainImg && newSrc) mainImg.src = newSrc;
-        document.querySelectorAll('.bb-thumb').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-      });
-    });
   })();
 </script>
 
