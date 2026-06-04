@@ -11,17 +11,25 @@
   "sections": {
     "main_product_LFNHEd": {
       "type": "main-product",
+      "blocks": {
+        "judge_me_reviews_preview_badge_VmwAzr": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_preview_badge_VmwAzr"
+      ],
       "name": "Browniebit Product",
       "settings": {
         "image_mode": "product",
         "default_preview": "DINTEKSTHER",
-        "show_reviews": true,
-        "review_count": "3",
-        "review_label": "anmeldelser",
         "size_label": "",
         "size_value": "",
         "size_button_text": "",
         "portions": "",
+        "sprinkle_label": "Strøssel",
+        "show_limited_sprinkle": false,
         "helper_text": "Maks 7 tegn per rad. La feltene stå tomme hvis du ønsker brownieslab uten personlig tekst.",
         "cart_button_text": "Legg i handlekurv",
         "flavor_1_image": "shopify://shop_images/ChatGPT_Image_8._mai_2026_13_11_35.png",

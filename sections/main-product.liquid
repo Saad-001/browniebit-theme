@@ -46,8 +46,13 @@ OPPDATER FILEN I SHOPIFY:
     color: var(--bb-muted);
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     margin-bottom: 24px;
+  }
+  .bb-breadcrumbs .current {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .bb-breadcrumbs a { color: var(--bb-muted); text-decoration: none; }
   .bb-breadcrumbs a:hover { color: var(--burgundy); }
@@ -167,15 +172,8 @@ OPPDATER FILEN I SHOPIFY:
     line-height: 1.1;
   }
 
-  .bb-reviews {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    font-size: 13.5px;
-  }
-  .bb-stars { color: var(--gold); letter-spacing: 1px; font-size: 15px; }
-  .bb-review-count { color: var(--bb-muted); }
+  .bb-app-blocks { margin-bottom: 14px; }
+  .bb-app-block:not(:last-child) { margin-bottom: 8px; }
 
   .bb-price-block { margin-bottom: 20px; }
   .bb-price {
@@ -257,32 +255,39 @@ OPPDATER FILEN I SHOPIFY:
     display: block;
   }
 
-  .bb-sprinkle-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bb-sprinkle-options { display: flex; gap: 8px; flex-wrap: wrap; }
   .bb-sprinkle-tile {
     flex: 1 1 0;
-    min-width: 96px;
+    min-width: 84px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
-    padding: 14px 12px;
+    gap: 5px;
+    padding: 10px 8px;
     border: 1.5px solid var(--bb-border);
-    border-radius: 4px;
+    border-radius: 7px;
     background: #fff;
     cursor: pointer;
     font-family: 'DM Sans', sans-serif;
-    transition: all 0.15s;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     text-align: center;
   }
-  .bb-sprinkle-tile:hover { border-color: var(--burgundy); }
+  .bb-sprinkle-tile:hover {
+    border-color: var(--burgundy);
+    box-shadow: 0 2px 8px rgba(92, 26, 46, 0.08);
+  }
   .bb-sprinkle-tile.active {
     border-color: var(--burgundy);
-    border-width: 2px;
-    padding: 13px 11px;
     background: var(--cream);
+    box-shadow: inset 0 0 0 1px var(--burgundy), 0 3px 12px rgba(92, 26, 46, 0.12);
   }
-  .bb-sprinkle-icon { font-size: 24px; line-height: 1; }
-  .bb-sprinkle-name { font-size: 13px; font-weight: 500; color: var(--bb-text); }
+  .bb-sprinkle-icon { font-size: 19px; line-height: 1; }
+  .bb-sprinkle-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--bb-text);
+  }
   .bb-sprinkle-tile.active .bb-sprinkle-name { color: var(--burgundy-deep); }
 
   .bb-helper {
@@ -404,6 +409,12 @@ OPPDATER FILEN I SHOPIFY:
     .bb-details h1 { font-size: 30px; }
     .bb-price { font-size: 26px; }
     .bb-accordion summary { font-size: 19px; padding: 18px 0; }
+    .bb-breadcrumbs { font-size: 12.5px; margin-bottom: 16px; }
+  }
+
+  @media (max-width: 420px) {
+    .bb-sprinkle-name { font-size: 11.5px; }
+    .bb-sprinkle-icon { font-size: 18px; }
   }
 </style>
 
@@ -457,10 +468,14 @@ OPPDATER FILEN I SHOPIFY:
     <div class="bb-details">
       <h1>{{ product.title }}</h1>
 
-      {%- if section.settings.show_reviews -%}
-      <div class="bb-reviews">
-        <span class="bb-stars">★★★★★</span>
-        <span class="bb-review-count">({{ section.settings.review_count }} {{ section.settings.review_label }})</span>
+      {%- if section.blocks.size > 0 -%}
+      <div class="bb-app-blocks">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="bb-app-block" {{ block.shopify_attributes }}>{%- render block -%}</div>
+          {%- endcase -%}
+        {%- endfor -%}
       </div>
       {%- endif -%}
 
@@ -709,6 +724,9 @@ OPPDATER FILEN I SHOPIFY:
   "name": "Browniebit Product",
   "tag": "section",
   "class": "section",
+  "blocks": [
+    { "type": "@app" }
+  ],
   "settings": [
     {
       "type": "header",
@@ -737,28 +755,6 @@ OPPDATER FILEN I SHOPIFY:
       "label": "Standard tekst i forhåndsvisning",
       "default": "DIN\nTEKST\nHER",
       "info": "Vises på browniebilen før kunden skriver noe. Bruk Enter/linjeskift mellom rader."
-    },
-    {
-      "type": "header",
-      "content": "Anmeldelser"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_reviews",
-      "label": "Vis stjerner og anmeldelser",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "review_count",
-      "label": "Antall anmeldelser",
-      "default": "127"
-    },
-    {
-      "type": "text",
-      "id": "review_label",
-      "label": "Tekst etter tallet",
-      "default": "anmeldelser"
     },
     {
       "type": "header",

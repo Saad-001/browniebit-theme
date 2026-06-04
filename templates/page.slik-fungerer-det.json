@@ -23,28 +23,19 @@
         "step_rJbtqU": {
           "type": "step",
           "settings": {
-            "icon": "cookie",
-            "label": "STEG 01",
-            "title": "Velg smak",
-            "description": "Velg blant våre håndlagde smaker."
+            "title": "Velg smak"
           }
         },
         "step_QyNef6": {
           "type": "step",
           "settings": {
-            "icon": "text",
-            "label": "STEG 02",
-            "title": "Legg til din tekst",
-            "description": "Personaliser med din egen melding."
+            "title": "Legg til din tekst"
           }
         },
         "step_VDgh7f": {
           "type": "step",
           "settings": {
-            "icon": "truck",
-            "label": "STEG 03",
-            "title": "Vi leverer til deg",
-            "description": "Fersk levert rett til døren din."
+            "title": "Vi leverer til deg"
           }
         }
       },
