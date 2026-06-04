@@ -257,6 +257,34 @@ OPPDATER FILEN I SHOPIFY:
     display: block;
   }
 
+  .bb-sprinkle-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bb-sprinkle-tile {
+    flex: 1 1 0;
+    min-width: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 12px;
+    border: 1.5px solid var(--bb-border);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .bb-sprinkle-tile:hover { border-color: var(--burgundy); }
+  .bb-sprinkle-tile.active {
+    border-color: var(--burgundy);
+    border-width: 2px;
+    padding: 13px 11px;
+    background: var(--cream);
+  }
+  .bb-sprinkle-icon { font-size: 24px; line-height: 1; }
+  .bb-sprinkle-name { font-size: 13px; font-weight: 500; color: var(--bb-text); }
+  .bb-sprinkle-tile.active .bb-sprinkle-name { color: var(--burgundy-deep); }
+
   .bb-helper {
     font-size: 13.5px;
     color: var(--bb-muted);
@@ -394,12 +422,16 @@ OPPDATER FILEN I SHOPIFY:
              alt="{{ product.title | escape }}"
              class="bb-product-image"
              id="bb-main-image"
+             width="{{ product.featured_image.width }}"
+             height="{{ product.featured_image.height }}"
              loading="eager">
       {%- elsif section.settings.image_mode == 'custom' and section.settings.custom_image -%}
         <img src="{{ section.settings.custom_image | image_url: width: 1200 }}"
              alt="{{ product.title | escape }}"
              class="bb-product-image"
              id="bb-main-image"
+             width="{{ section.settings.custom_image.width }}"
+             height="{{ section.settings.custom_image.height }}"
              loading="eager">
       {%- else -%}
         <div class="bb-brownie">
@@ -415,7 +447,7 @@ OPPDATER FILEN I SHOPIFY:
                   class="bb-thumb {% if forloop.first %}active{% endif %}"
                   data-img="{{ image | image_url: width: 1200 }}"
                   aria-label="Vis bilde {{ forloop.index }}">
-            <img src="{{ image | image_url: width: 200 }}" alt="" loading="lazy">
+            <img src="{{ image | image_url: width: 200 }}" alt="" width="200" height="{{ 200 | divided_by: image.aspect_ratio | round }}" loading="lazy">
           </button>
         {%- endfor -%}
       </div>
@@ -487,7 +519,7 @@ OPPDATER FILEN I SHOPIFY:
                       title="{{ variant.title | escape }}"
                       aria-label="Velg smak {{ variant.title | escape }}">
                 {%- if swatch_image -%}
-                  <img src="{{ swatch_image | image_url: width: 120 }}" alt="{{ variant.title | escape }}" class="bb-swatch-img" loading="lazy">
+                  <img src="{{ swatch_image | image_url: width: 120 }}" alt="{{ variant.title | escape }}" class="bb-swatch-img" width="120" height="{{ 120 | divided_by: swatch_image.aspect_ratio | round }}" loading="lazy">
                 {%- else -%}
                   <div class="bb-swatch" style="background: linear-gradient(135deg, {{ swatch_color }} 0%, {{ swatch_color | color_darken: 25 }} 100%);"></div>
                 {%- endif -%}
@@ -496,6 +528,28 @@ OPPDATER FILEN I SHOPIFY:
           </div>
         </div>
         {%- endif -%}
+
+        {%- assign sprinkle_default = 'Med strøssel' -%}
+        <div class="bb-selector bb-sprinkle-selector">
+          <div class="bb-label">{{ section.settings.sprinkle_label }}: <span class="selected" id="bb-sprinkle-label">{{ sprinkle_default }}</span></div>
+          <input type="hidden" name="properties[Sprinkles]" id="bb-sprinkle-input" value="{{ sprinkle_default }}">
+          <div class="bb-sprinkle-options" role="group" aria-label="{{ section.settings.sprinkle_label | escape }}">
+            <button type="button" class="bb-sprinkle-tile active" data-value="Med strøssel" aria-pressed="true">
+              <span class="bb-sprinkle-icon" aria-hidden="true">✨</span>
+              <span class="bb-sprinkle-name">Med strøssel</span>
+            </button>
+            <button type="button" class="bb-sprinkle-tile" data-value="Uten strøssel" aria-pressed="false">
+              <span class="bb-sprinkle-icon" aria-hidden="true">🚫</span>
+              <span class="bb-sprinkle-name">Uten strøssel</span>
+            </button>
+            {%- if section.settings.show_limited_sprinkle -%}
+            <button type="button" class="bb-sprinkle-tile" data-value="Limited edition" aria-pressed="false">
+              <span class="bb-sprinkle-icon" aria-hidden="true">👑</span>
+              <span class="bb-sprinkle-name">Limited edition</span>
+            </button>
+            {%- endif -%}
+          </div>
+        </div>
 
         <p class="bb-helper">{{ section.settings.helper_text }}</p>
 
@@ -621,6 +675,22 @@ OPPDATER FILEN I SHOPIFY:
       });
     });
 
+    // Sprinkle selector → capture as line-item property
+    const sprinkleInput = document.getElementById('bb-sprinkle-input');
+    const sprinkleLabel = document.getElementById('bb-sprinkle-label');
+    document.querySelectorAll('.bb-sprinkle-tile').forEach(tile => {
+      tile.addEventListener('click', function() {
+        document.querySelectorAll('.bb-sprinkle-tile').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-pressed', 'false');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+        if (sprinkleInput) sprinkleInput.value = this.dataset.value;
+        if (sprinkleLabel) sprinkleLabel.textContent = this.dataset.value;
+      });
+    });
+
     // Thumbnail click → swap main image
     document.querySelectorAll('.bb-thumb').forEach(thumb => {
       thumb.addEventListener('click', function() {
@@ -718,6 +788,23 @@ OPPDATER FILEN I SHOPIFY:
       "label": "Porsjoner-info (under knappen)",
       "default": "🍫 Gir 12 store biter eller 16 mindre",
       "info": "Vises som tydelig badge under størrelse-knappen. La stå tomt for å skjule."
+    },
+    {
+      "type": "header",
+      "content": "Strøssel-valg"
+    },
+    {
+      "type": "text",
+      "id": "sprinkle_label",
+      "label": "Etikett over strøssel-valg",
+      "default": "Strøssel"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_limited_sprinkle",
+      "label": "Vis «Limited edition»-valg",
+      "default": false,
+      "info": "Skru på for å la kundene velge Limited edition-strøssel. Av som standard."
     },
     {
       "type": "header",
