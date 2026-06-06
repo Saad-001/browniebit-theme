@@ -23,6 +23,7 @@
       "name": "Browniebit Product",
       "settings": {
         "image_mode": "product",
+        "gallery_image_fit": "cover",
         "default_preview": "DINTEKSTHER",
         "size_label": "",
         "size_value": "",

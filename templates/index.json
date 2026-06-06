@@ -36,6 +36,7 @@
         "buttons_eL7T9G",
         "text_96PAca"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._02.24.02.png",
         "image_overlay_opacity": 0,
@@ -48,6 +49,32 @@
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "left",
         "show_text_below": false
+      }
+    },
+    "hero_banner_tUfHPk": {
+      "type": "hero-banner",
+      "name": "Hero-banner",
+      "settings": {
+        "image": "shopify://shop_images/Edit_this_image_by_keeping_the_Nano_Banana_Pro_67010.jpg",
+        "focal_point": "center",
+        "priority_loading": true,
+        "height": "full",
+        "eyebrow": "Browniebit",
+        "heading": "Håndlagde brownies for de søte øyeblikkene",
+        "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
+        "button_label": "Handle nå",
+        "button_link": "shopify://products/personlig-brownie-med-tekst",
+        "button_style": "outline",
+        "button_arrow": true,
+        "content_vertical": "bottom",
+        "text_align": "left",
+        "content_width": 600,
+        "heading_color": "#FFFFFF",
+        "text_color": "#F7F0E3",
+        "overlay_color": "#2A0E16",
+        "overlay_opacity": 30,
+        "button_bg": "#5C1A2E",
+        "button_text_color": "#F7F0E3"
       }
     },
     "hotpick_LFKcbE": {
@@ -85,16 +112,46 @@
             "badge": "",
             "link": "shopify://products/personlig-brownie-med-tekst"
           }
+        },
+        "card_hUqP8k": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Skjermbilde2026-05-26kl.01.16.20.png",
+            "title": "Bursdagsbrownie",
+            "subtitle": "",
+            "price": "Fra 490 kr",
+            "badge": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "card_dMKDpE",
         "card_Rgfxaj",
-        "card_RG8Ayh"
+        "card_RG8Ayh",
+        "card_hUqP8k"
       ],
       "name": "Hot Picks",
       "settings": {
-        "heading": "Våre Brownies 🤎",
+        "heading": "Våre Brownies",
+        "subheading": "",
+        "heading_align": "left",
+        "layout_desktop": "grid",
+        "columns_desktop": 4,
+        "peek_desktop": true,
+        "layout_mobile": "slider",
+        "columns_mobile": "1",
+        "peek_mobile": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "card_style": "standard",
+        "image_ratio": "square",
+        "color_background": "#f7f0e3",
+        "color_accent": "#5c1a2e",
+        "color_badge_bg": "#5c1a2e",
+        "color_badge_text": "#f7f0e3",
         "padding_top": 48,
         "padding_bottom": 48
       }
@@ -131,14 +188,16 @@
       ],
       "name": "Slik fungerer det",
       "settings": {
+        "eyebrow": "Slik fungerer det",
         "heading": "Så enkelt er det",
         "subheading": "",
-        "title_align": "center",
+        "title_align": "left",
         "show_step_numbers": true,
+        "mobile_layout": "timeline",
         "burgundy_color": "#5c1a2e",
         "cream_color": "#f7f0e3",
-        "padding_top": 80,
-        "padding_bottom": 100
+        "padding_top": 10,
+        "padding_bottom": 60
       }
     },
     "personal_heor_Q3nfQP": {
@@ -191,6 +250,7 @@
         "review_panekB",
         "review_PfQhDK"
       ],
+      "disabled": true,
       "name": "Kundeanmeldelser",
       "settings": {
         "heading": "Hva kundene sier",
@@ -198,6 +258,54 @@
         "cream_color": "#f7f0e3",
         "padding_top": 40,
         "padding_bottom": 40
+      }
+    },
+    "social_proof_reviews_pBWWjj": {
+      "type": "social-proof-reviews",
+      "blocks": {
+        "review_VPgVRX": {
+          "type": "review",
+          "settings": {
+            "review_text": "Disse browniene er rett og slett de beste jeg har smakt. Saftige, fyldige og perfekt søte!",
+            "reviewer_name": "Maria H.",
+            "verified": true
+          }
+        },
+        "review_yTWbGG": {
+          "type": "review",
+          "settings": {
+            "review_text": "Bestilte til bursdag og alle ble imponert. Den personlige teksten gjorde det ekstra spesielt!",
+            "reviewer_name": "Anders K.",
+            "verified": true
+          }
+        },
+        "review_DB8FfE": {
+          "type": "review",
+          "settings": {
+            "review_text": "Rask levering og helt nydelig smak. Kommer garantert til å bestille igjen.",
+            "reviewer_name": "Sofie L.",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_VPgVRX",
+        "review_yTWbGG",
+        "review_DB8FfE"
+      ],
+      "name": "Social Proof + Reviews",
+      "settings": {
+        "heading": "Elsket av kundene våre",
+        "subheading": "Hør hva ekte kunder sier om browniene sine.",
+        "rating_number": "5.0",
+        "rating_suffix": "/ 5",
+        "star_count": 5,
+        "customer_count": "10 000+",
+        "customer_label": "fornøyde kunder",
+        "verified_label": "Verifisert kjøp",
+        "show_arrows": true,
+        "autoplay": true,
+        "autoplay_speed": 5
       }
     },
     "ommeg_NtPBTV": {
@@ -236,71 +344,17 @@
         "padding_top": 40,
         "padding_bottom": 40
       }
-    },
-    "neders_tAXDwT": {
-      "type": "neders",
-      "blocks": {
-        "link_Uznqjc": {
-          "type": "link",
-          "settings": {
-            "label": "Hjem",
-            "link": ""
-          }
-        },
-        "link_WJwzyw": {
-          "type": "link",
-          "settings": {
-            "label": "Bestill",
-            "link": ""
-          }
-        },
-        "link_cYkR6g": {
-          "type": "link",
-          "settings": {
-            "label": "Om oss",
-            "link": ""
-          }
-        },
-        "link_GtERCe": {
-          "type": "link",
-          "settings": {
-            "label": "Kontakt",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "link_Uznqjc",
-        "link_WJwzyw",
-        "link_cYkR6g",
-        "link_GtERCe"
-      ],
-      "name": "Browniebit footer",
-      "settings": {
-        "brand_name": "Browniebit",
-        "tagline": "Brownies for små og store øyeblikk 🤎",
-        "location": "Org.nr: 936 661 084",
-        "instagram_handle": "browniebit",
-        "tiktok_handle": "browniebit",
-        "newsletter_label": "",
-        "newsletter_title": "Meld deg på nyhetsbrevet",
-        "newsletter_desc": "Nye smaker slippes i begrenset antall. Abonnentene våre får beskjed først.",
-        "newsletter_placeholder": "Din e-post",
-        "newsletter_button": "Bli med",
-        "burgundy_color": "#5c1a2e",
-        "cream_color": "#f7f0e3",
-        "padding_top": 40
-      }
     }
   },
   "order": [
     "image_banner",
+    "hero_banner_tUfHPk",
     "hotpick_LFKcbE",
     "saa_enkelt_er_det_TEnFNN",
     "personal_heor_Q3nfQP",
     "review_nezXRW",
+    "social_proof_reviews_pBWWjj",
     "ommeg_NtPBTV",
-    "kontakt_4BhnPU",
-    "neders_tAXDwT"
+    "kontakt_4BhnPU"
   ]
 }

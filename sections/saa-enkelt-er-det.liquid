@@ -11,22 +11,70 @@
     background: {{ cream }};
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
     font-family: 'Inter', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
   }
-  #{{ section_id }} .s-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  #{{ section_id }}::before,
+  #{{ section_id }}::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #{{ section_id }}::before {
+    top: -160px; right: -160px;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.025 }} 0%, transparent 70%);
+  }
+  #{{ section_id }}::after {
+    bottom: -180px; left: -180px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.022 }} 0%, transparent 70%);
+  }
+  #{{ section_id }} .s-inner {
+    position: relative;
+    z-index: 1;
+  }
+  #{{ section_id }} .s-header {
+    margin-bottom: 3rem;
+    {% if section.settings.title_align == 'center' %}text-align: center;{% endif %}
+  }
+  #{{ section_id }} .s-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: {{ burgundy }};
+    background: {{ accent }};
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  #{{ section_id }} .s-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: {{ burgundy }};
+  }
   #{{ section_id }} .s-title {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
     font-size: clamp(32px, 4vw, 52px);
     line-height: 1.1;
     color: {{ burgundy }};
-    margin: 0 0 8px;
+    margin: 0;
     letter-spacing: -0.01em;
     text-align: {{ section.settings.title_align }};
   }
   #{{ section_id }} .s-subtitle {
     font-size: 16px;
+    line-height: 1.6;
     color: {{ muted }};
-    margin: 0 0 48px;
+    margin: 14px 0 0;
     text-align: {{ section.settings.title_align }};
     max-width: 580px;
     {% if section.settings.title_align == 'center' %}margin-left: auto; margin-right: auto;{% endif %}
@@ -34,25 +82,53 @@
   #{{ section_id }} .s-grid {
     display: grid;
     grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
-    gap: 20px;
+    gap: 24px;
   }
   #{{ section_id }} .s-card {
-    background: #fff;
-    border-radius: 18px;
-    padding: 36px 28px;
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, {{ cream | color_modify: 'alpha', 0.4 }} 100%);
+    border: 1px solid {{ burgundy | color_modify: 'alpha', 0.1 }};
+    border-radius: 22px;
+    padding: 40px 30px;
     text-align: center;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 1px 2px {{ burgundy | color_modify: 'alpha', 0.04 }},
+                0 18px 40px -28px {{ burgundy | color_modify: 'alpha', 0.35 }};
   }
-  #{{ section_id }} .s-card:hover { transform: translateY(-4px); }
+  #{{ section_id }} .s-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(90deg, transparent, {{ burgundy | color_modify: 'alpha', 0.35 }}, transparent);
+  }
   #{{ section_id }} .s-icon-wrap {
-    width: 72px;
-    height: 72px;
+    position: relative;
+    width: 78px;
+    height: 78px;
     margin: 0 auto 24px;
-    background: {{ accent }};
-    border-radius: 16px;
+    background: linear-gradient(145deg, {{ accent }}, {{ burgundy | color_modify: 'alpha', 0.04 }});
+    border: 1px solid {{ burgundy | color_modify: 'alpha', 0.12 }};
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  #{{ section_id }} .s-icon-wrap .s-badge {
+    position: absolute;
+    top: -10px; right: -10px;
+    min-width: 26px; height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: {{ burgundy }};
+    color: {{ cream }};
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px -3px {{ burgundy | color_modify: 'alpha', 0.5 }};
   }
   #{{ section_id }} .s-step-num {
     font-size: 11px;
@@ -72,60 +148,130 @@
   }
   #{{ section_id }} .s-card-text {
     font-size: 14.5px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: {{ muted }};
     margin: 0;
   }
-  @media (max-width: 749px) {
-    #{{ section_id }} .s-container { padding: 0; }
-    #{{ section_id }} .s-title,
-    #{{ section_id }} .s-subtitle { padding: 0 20px; }
-    #{{ section_id }} .s-subtitle { margin-bottom: 32px; }
-    #{{ section_id }} .s-grid {
-      display: flex;
-      grid-template-columns: none;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 14px;
-      padding: 4px 20px 20px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+  @media (min-width: 1025px) {
+    #{{ section_id }} .s-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 79px;
+      right: -25px;
+      width: 26px;
+      height: 2px;
+      background: linear-gradient(90deg, {{ burgundy | color_modify: 'alpha', 0.3 }}, {{ burgundy | color_modify: 'alpha', 0.08 }});
+      z-index: 2;
     }
-    #{{ section_id }} .s-grid::-webkit-scrollbar { display: none; }
-    #{{ section_id }} .s-card {
-      flex: 0 0 78%;
-      scroll-snap-align: center;
-      padding: 32px 22px;
-      border-radius: 16px;
-    }
-    #{{ section_id }} .s-card:first-child { scroll-snap-align: start; }
-    #{{ section_id }} .s-card:last-child { scroll-snap-align: end; }
-    #{{ section_id }} .s-icon-wrap {
-      width: 64px; height: 64px; margin-bottom: 18px; border-radius: 14px;
-    }
-    #{{ section_id }} .s-card-title { font-size: 19px; }
-    #{{ section_id }} .s-card-text { font-size: 14px; }
   }
   @media (min-width: 750px) and (max-width: 1024px) {
     #{{ section_id }} .s-grid { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 749px) {
+    #{{ section_id }} .s-card-title { font-size: 19px; }
+    #{{ section_id }} .s-card-text { font-size: 14px; }
+
+    /* ---------- Mobile layout A: swipe carousel ---------- */
+    #{{ section_id }}[data-mobile="carousel"] .s-grid {
+      display: flex;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 16px;
+      padding: 6px 0 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #{{ section_id }}[data-mobile="carousel"] .s-grid::-webkit-scrollbar { display: none; }
+    #{{ section_id }}[data-mobile="carousel"] .s-card {
+      flex: 0 0 80%;
+      scroll-snap-align: center;
+      padding: 34px 24px;
+      border-radius: 18px;
+    }
+    #{{ section_id }}[data-mobile="carousel"] .s-card:first-child { scroll-snap-align: start; }
+    #{{ section_id }}[data-mobile="carousel"] .s-card:last-child { scroll-snap-align: end; }
+    #{{ section_id }}[data-mobile="carousel"] .s-icon-wrap {
+      width: 68px; height: 68px; margin-bottom: 20px; border-radius: 18px;
+    }
+
+    /* ---------- Mobile layout B: vertical timeline ---------- */
+    #{{ section_id }}[data-mobile="timeline"] .s-grid {
+      display: flex;
+      flex-direction: column;
+      grid-template-columns: none;
+      gap: 0;
+      padding: 4px 0 0;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 0 30px;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-card:last-child { padding-bottom: 0; }
+    #{{ section_id }}[data-mobile="timeline"] .s-card::before { display: none; }
+    /* Connecting line between consecutive icons */
+    #{{ section_id }}[data-mobile="timeline"] .s-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 64px;
+      bottom: 2px;
+      width: 2px;
+      background: linear-gradient(to bottom, {{ burgundy | color_modify: 'alpha', 0.32 }}, {{ burgundy | color_modify: 'alpha', 0.08 }});
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-icon-wrap {
+      width: 56px;
+      height: 56px;
+      margin: 0;
+      border-radius: 16px;
+      flex: 0 0 auto;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-icon-wrap svg { width: 28px; height: 28px; }
+    #{{ section_id }}[data-mobile="timeline"] .s-icon-wrap .s-badge {
+      top: -8px; right: -8px; min-width: 22px; height: 22px; font-size: 11px;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-card-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 1px;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-step-num {
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+    #{{ section_id }}[data-mobile="timeline"] .s-card-title { margin-bottom: 6px; }
+  }
 </style>
 
-<section id="{{ section_id }}">
-  <div class="s-container">
+<section id="{{ section_id }}" data-mobile="{{ section.settings.mobile_layout }}">
+  <div class="s-inner page-width">
 
-    {% if section.settings.heading != blank %}
-      <h2 class="s-title">{{ section.settings.heading }}</h2>
-    {% endif %}
+    <div class="s-header">
+      {% if section.settings.eyebrow != blank %}
+        <span class="s-eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
 
-    {% if section.settings.subheading != blank %}
-      <p class="s-subtitle">{{ section.settings.subheading }}</p>
-    {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="s-title">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="s-subtitle">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
 
     <div class="s-grid">
       {% for block in section.blocks %}
         <div class="s-card" {{ block.shopify_attributes }}>
           <div class="s-icon-wrap">
+            <span class="s-badge">{{ forloop.index }}</span>
 
             {% if forloop.index == 1 %}
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{ burgundy }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
@@ -176,15 +322,17 @@
 
           </div>
 
-          {% if section.settings.show_step_numbers %}
-            <div class="s-step-num">Steg {{ forloop.index }}</div>
-          {% endif %}
+          <div class="s-card-body">
+            {% if section.settings.show_step_numbers %}
+              <div class="s-step-num">Steg {{ forloop.index }}</div>
+            {% endif %}
 
-          <h3 class="s-card-title">{{ block.settings.title }}</h3>
+            <h3 class="s-card-title">{{ block.settings.title }}</h3>
 
-          {% if block.settings.text != blank %}
-            <p class="s-card-text">{{ block.settings.text }}</p>
-          {% endif %}
+            {% if block.settings.text != blank %}
+              <p class="s-card-text">{{ block.settings.text }}</p>
+            {% endif %}
+          </div>
         </div>
       {% endfor %}
     </div>
@@ -198,6 +346,12 @@
   "tag": "section",
   "class": "section-steps",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Liten overskrift",
+      "default": "Slik fungerer det"
+    },
     {
       "type": "text",
       "id": "heading",
@@ -226,6 +380,16 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Oppsett på mobil",
+      "options": [
+        { "value": "carousel", "label": "Karusell (sveip)" },
+        { "value": "timeline", "label": "Tidslinje (vertikal)" }
+      ],
+      "default": "carousel"
+    },
+    {
       "type": "paragraph",
       "content": "Ikoner kommer automatisk: 1=Cookie, 2=T, 3=Pakke, 4=Hjerte, 5=Sparkle, 6=Stjerne"
     },
@@ -245,7 +409,7 @@
       "type": "range",
       "id": "padding_top",
       "label": "Padding topp",
-      "min": 40,
+      "min": 0,
       "max": 200,
       "step": 10,
       "unit": "px",
@@ -255,7 +419,7 @@
       "type": "range",
       "id": "padding_bottom",
       "label": "Padding bunn",
-      "min": 40,
+      "min": 0,
       "max": 200,
       "step": 10,
       "unit": "px",

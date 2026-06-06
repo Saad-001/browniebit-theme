@@ -1,0 +1,566 @@
+{%- comment -%}
+==============================================================================
+BROWNIEBIT SOCIAL PROOF + REVIEWS — Dawn Theme Section
+==============================================================================
+A stat card (stars + rating + happy-customers line) on top, and a single-review
+slideshow below (auto-advancing, dot navigation, swipe on mobile).
+
+- Rating number, star count and customer-count are editable settings.
+- Each review is a section block (text, name, verified toggle).
+==============================================================================
+{%- endcomment -%}
+
+{%- assign sp_id = section.id -%}
+
+<style>
+  #shopify-section-{{ sp_id }} .sp-social {
+    --burgundy: #5C1A2E;
+    --burgundy-dark: #3D0F1E;
+    --burgundy-deep: #2A0C18;
+    --cream: #F7F0E3;
+    --cream-dark: #EDE3CD;
+    --sp-text: #1A1A1A;
+    --sp-muted: #6B6B6B;
+    --sp-border: #E5E0D5;
+    --gold: #C9A96A;
+
+    font-family: 'DM Sans', sans-serif;
+    color: var(--sp-text);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 56px 48px 64px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  #shopify-section-{{ sp_id }} .sp-social * { box-sizing: border-box; }
+
+  #shopify-section-{{ sp_id }} .sp-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: 0.5px;
+    color: var(--burgundy-deep);
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  #shopify-section-{{ sp_id }} .sp-subheading {
+    font-size: 15px;
+    color: var(--sp-muted);
+    margin: 0 auto 38px;
+    max-width: 540px;
+  }
+
+  /* ---- Stat card ---- */
+  #shopify-section-{{ sp_id }} .sp-stat-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+    border: 1px solid var(--sp-border);
+    border-radius: 14px;
+    padding: 30px 56px;
+    margin: 0 auto 44px;
+    box-shadow: 0 18px 44px rgba(60, 20, 20, 0.10), 0 4px 12px rgba(60, 20, 20, 0.06);
+  }
+  #shopify-section-{{ sp_id }} .sp-stars {
+    display: inline-flex;
+    gap: 5px;
+    color: var(--gold);
+  }
+  #shopify-section-{{ sp_id }} .sp-stars svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+  }
+  #shopify-section-{{ sp_id }} .sp-star--empty { color: var(--sp-border); }
+  #shopify-section-{{ sp_id }} .sp-rating {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--burgundy-deep);
+  }
+  #shopify-section-{{ sp_id }} .sp-rating-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  #shopify-section-{{ sp_id }} .sp-rating-suffix {
+    font-size: 16px;
+    color: var(--sp-muted);
+    font-weight: 500;
+  }
+  #shopify-section-{{ sp_id }} .sp-customers {
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+  #shopify-section-{{ sp_id }} .sp-customers strong { font-weight: 700; }
+
+  /* ---- Review slideshow ---- */
+  #shopify-section-{{ sp_id }} .sp-slideshow {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  #shopify-section-{{ sp_id }} .sp-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #shopify-section-{{ sp_id }} .sp-track::-webkit-scrollbar { display: none; }
+
+  #shopify-section-{{ sp_id }} .sp-review {
+    flex: 0 0 100%;
+    min-width: 100%;
+    scroll-snap-align: center;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  #shopify-section-{{ sp_id }} .sp-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    line-height: 0.5;
+    color: var(--gold);
+    height: 28px;
+  }
+  #shopify-section-{{ sp_id }} .sp-review-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(19px, 2.4vw, 25px);
+    line-height: 1.5;
+    color: var(--burgundy-deep);
+    margin: 0;
+    max-width: 600px;
+  }
+  #shopify-section-{{ sp_id }} .sp-review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #shopify-section-{{ sp_id }} .sp-review-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sp-text);
+    letter-spacing: 0.3px;
+  }
+  #shopify-section-{{ sp_id }} .sp-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--burgundy);
+    background: var(--cream);
+    border: 1px solid var(--sp-border);
+    border-radius: 40px;
+    padding: 4px 11px 4px 9px;
+  }
+  #shopify-section-{{ sp_id }} .sp-verified svg { width: 14px; height: 14px; display: block; }
+
+  /* ---- Dots ---- */
+  #shopify-section-{{ sp_id }} .sp-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  #shopify-section-{{ sp_id }} .sp-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--sp-border);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease, border-radius 0.25s ease;
+  }
+  #shopify-section-{{ sp_id }} .sp-dot.active {
+    width: 24px;
+    border-radius: 5px;
+    background: var(--burgundy);
+  }
+
+  /* ---- Prev / next arrows ---- */
+  #shopify-section-{{ sp_id }} .sp-arrow {
+    position: absolute;
+    top: calc(50% - 18px);
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--sp-border);
+    background: #fff;
+    color: var(--burgundy-deep);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(60, 20, 20, 0.12);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    z-index: 2;
+  }
+  #shopify-section-{{ sp_id }} .sp-arrow svg { display: block; width: 18px; height: 18px; }
+  #shopify-section-{{ sp_id }} .sp-arrow:hover { border-color: var(--burgundy); color: var(--burgundy); }
+  #shopify-section-{{ sp_id }} .sp-arrow:active { transform: translateY(-50%) scale(0.94); }
+  #shopify-section-{{ sp_id }} .sp-prev { left: 0; }
+  #shopify-section-{{ sp_id }} .sp-next { right: 0; }
+
+  #shopify-section-{{ sp_id }} .sp-empty {
+    color: var(--sp-muted);
+    font-style: italic;
+    padding: 20px;
+  }
+
+  @media (max-width: 900px) {
+    #shopify-section-{{ sp_id }} .sp-social { padding: 40px 20px 48px; }
+    #shopify-section-{{ sp_id }} .sp-stat-card { padding: 24px 32px; margin-bottom: 34px; }
+    #shopify-section-{{ sp_id }} .sp-stars svg { width: 23px; height: 23px; }
+    #shopify-section-{{ sp_id }} .sp-rating { font-size: 34px; }
+    #shopify-section-{{ sp_id }} .sp-subheading { margin-bottom: 30px; }
+  }
+
+  @media (max-width: 600px) {
+    /* Give the review text room so edge arrows never overlap it */
+    #shopify-section-{{ sp_id }} .sp-review { padding: 8px 44px; }
+    #shopify-section-{{ sp_id }} .sp-arrow { width: 36px; height: 36px; }
+    #shopify-section-{{ sp_id }} .sp-arrow svg { width: 16px; height: 16px; }
+  }
+
+  @media (max-width: 480px) {
+    #shopify-section-{{ sp_id }} .sp-stat-card { padding: 22px 24px; width: 100%; }
+  }
+</style>
+
+<div class="sp-social"
+     data-sp-slideshow
+     data-autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
+     data-interval="{{ section.settings.autoplay_speed | times: 1000 }}">
+
+  {%- if section.settings.heading != blank -%}
+    <h2 class="sp-heading">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+  {%- if section.settings.subheading != blank -%}
+    <p class="sp-subheading">{{ section.settings.subheading }}</p>
+  {%- endif -%}
+
+  {%- comment -%} ---- Stat card ---- {%- endcomment -%}
+  <div class="sp-stat-card">
+    <div class="sp-stars" aria-label="{{ section.settings.star_count }} av 5 stjerner">
+      {%- for i in (1..5) -%}
+        {%- if i <= section.settings.star_count -%}
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.6 9.27l-4.8 4.68 1.13 6.6L12 17.5 6.07 20.55 7.2 13.95 2.4 9.27l6.7-1.01L12 2z"/></svg>
+        {%- else -%}
+          <svg class="sp-star--empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L21.6 9.27l-4.8 4.68 1.13 6.6L12 17.5 6.07 20.55 7.2 13.95 2.4 9.27l6.7-1.01L12 2z"/></svg>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="sp-rating-row">
+      <span class="sp-rating">{{ section.settings.rating_number }}</span>
+      {%- if section.settings.rating_suffix != blank -%}
+        <span class="sp-rating-suffix">{{ section.settings.rating_suffix }}</span>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.customer_count != blank -%}
+      <div class="sp-customers"><strong>{{ section.settings.customer_count }}</strong> {{ section.settings.customer_label }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ---- Review slideshow ---- {%- endcomment -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="sp-slideshow">
+      <div class="sp-track" data-sp-track>
+        {%- for block in section.blocks -%}
+          <div class="sp-review" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="sp-quote-mark" aria-hidden="true">&ldquo;</div>
+            {%- if block.settings.review_text != blank -%}
+              <p class="sp-review-text">{{ block.settings.review_text }}</p>
+            {%- endif -%}
+            <div class="sp-review-meta">
+              {%- if block.settings.reviewer_name != blank -%}
+                <span class="sp-review-name">{{ block.settings.reviewer_name }}</span>
+              {%- endif -%}
+              {%- if block.settings.verified -%}
+                <span class="sp-verified">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  {{ section.settings.verified_label }}
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.blocks.size > 1 -%}
+        {%- if section.settings.show_arrows -%}
+          <button type="button" class="sp-arrow sp-prev" data-sp-prev aria-label="Forrige anmeldelse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="sp-arrow sp-next" data-sp-next aria-label="Neste anmeldelse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        {%- endif -%}
+        <div class="sp-dots" data-sp-dots role="tablist" aria-label="Velg anmeldelse">
+          {%- for block in section.blocks -%}
+            <button type="button" class="sp-dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Gå til anmeldelse {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <p class="sp-empty">Legg til anmeldelser i temaredigereren.</p>
+  {%- endif -%}
+</div>
+
+<script>
+  (function() {
+    var root = document.querySelector('#shopify-section-{{ sp_id }} [data-sp-slideshow]');
+    if (!root) return;
+
+    var track = root.querySelector('[data-sp-track]');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-sp-dots] .sp-dot'));
+    if (!track) return;
+
+    var slides = Array.prototype.slice.call(track.children);
+    var count = slides.length;
+    if (count <= 1) return;
+
+    var autoplay = root.dataset.autoplay === 'true';
+    var interval = parseInt(root.dataset.interval, 10) || 5000;
+    var timer = null;
+    var current = 0;
+
+    function setActive(index) {
+      current = index;
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === index); });
+    }
+
+    function currentIndex() {
+      if (!track.clientWidth) return current;
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    function goTo(index) {
+      index = (index + count) % count;
+      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+      setActive(index);
+    }
+
+    function next() { goTo(current + 1); }
+
+    function startAuto() {
+      if (!autoplay) return;
+      stopAuto();
+      timer = setInterval(next, interval);
+    }
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    // Sync dots when the user scrolls/swipes
+    var scrollTimer;
+    track.addEventListener('scroll', function() {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function() { setActive(currentIndex()); }, 60);
+    }, { passive: true });
+
+    dots.forEach(function(d) {
+      d.addEventListener('click', function() {
+        goTo(parseInt(d.dataset.index, 10));
+        startAuto(); // restart timer after manual interaction
+      });
+    });
+
+    var prevBtn = root.querySelector('[data-sp-prev]');
+    var nextBtn = root.querySelector('[data-sp-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); startAuto(); });
+
+    // Pause on hover / touch so reviews aren't yanked away mid-read
+    root.addEventListener('mouseenter', stopAuto);
+    root.addEventListener('mouseleave', startAuto);
+    track.addEventListener('touchstart', stopAuto, { passive: true });
+    track.addEventListener('touchend', function() { setTimeout(startAuto, 2000); }, { passive: true });
+
+    // Pause when the section is off-screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { e.isIntersecting ? startAuto() : stopAuto(); });
+      }, { threshold: 0.2 }).observe(root);
+    } else {
+      startAuto();
+    }
+
+    // Keep position sensible on resize
+    window.addEventListener('resize', function() {
+      track.scrollLeft = current * track.clientWidth;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Social Proof + Reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Overskrift"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Elsket av kundene våre"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Undertekst",
+      "default": "Hør hva ekte kunder sier om browniene sine."
+    },
+    {
+      "type": "header",
+      "content": "Statistikk-kort"
+    },
+    {
+      "type": "text",
+      "id": "rating_number",
+      "label": "Vurderingstall",
+      "default": "5.0",
+      "info": "Vises stort i kortet, f.eks. 5.0 eller 4.9."
+    },
+    {
+      "type": "text",
+      "id": "rating_suffix",
+      "label": "Tekst etter tallet",
+      "default": "/ 5"
+    },
+    {
+      "type": "range",
+      "id": "star_count",
+      "label": "Antall fylte stjerner",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "customer_count",
+      "label": "Antall kunder",
+      "default": "10 000+",
+      "info": "Tallet som vises i 'X fornøyde kunder'."
+    },
+    {
+      "type": "text",
+      "id": "customer_label",
+      "label": "Tekst etter antall",
+      "default": "fornøyde kunder"
+    },
+    {
+      "type": "header",
+      "content": "Anmeldelser (slideshow)"
+    },
+    {
+      "type": "text",
+      "id": "verified_label",
+      "label": "Tekst på 'Verifisert'-merke",
+      "default": "Verifisert kjøp"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Vis forrige/neste-piler",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Bytt anmeldelser automatisk",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Sekunder mellom hver anmeldelse",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Anmeldelse",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Anmeldelsestekst",
+          "default": "Disse browniene er rett og slett de beste jeg har smakt. Saftige, fyldige og perfekt søte!"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Navn på kunde",
+          "default": "Maria H."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Vis 'Verifisert'-merke",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof + Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Disse browniene er rett og slett de beste jeg har smakt. Saftige, fyldige og perfekt søte!",
+            "reviewer_name": "Maria H.",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Bestilte til bursdag og alle ble imponert. Den personlige teksten gjorde det ekstra spesielt!",
+            "reviewer_name": "Anders K.",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Rask levering og helt nydelig smak. Kommer garantert til å bestille igjen.",
+            "reviewer_name": "Sofie L.",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

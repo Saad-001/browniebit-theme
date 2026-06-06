@@ -15,9 +15,6 @@
       "settings": {
         "image_mode": "preview",
         "default_preview": "DIN\nTEKST\nHER",
-        "show_reviews": true,
-        "review_count": "127",
-        "review_label": "anmeldelser",
         "size_label": "Størrelse",
         "size_value": "20 × 20 cm",
         "helper_text": "Maks 7 tegn per rad. La feltene stå tomme hvis du ønsker brownieslab uten personlig tekst.",

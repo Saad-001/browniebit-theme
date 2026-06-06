@@ -1,0 +1,519 @@
+{%- comment -%}
+  Hero Banner — Browniebit
+  Premium full-screen image banner with separate desktop / mobile artwork.
+
+  - Mobile image is optional; if omitted the desktop image is used everywhere.
+  - Banner fills the visible viewport height on both desktop and mobile (svh-based,
+    with a vh fallback for older browsers).
+  - Responsive <picture> with width-based srcset so the browser downloads the
+    smallest image that fits the viewport (faster, optimised loads).
+  - Heading, body text and a button can be placed and aligned over the image.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hero-' | append: section.id
+
+  assign desk = s.image
+  assign mob = s.image_mobile
+  if mob == blank
+    assign mob = desk
+  endif
+
+  case s.height
+    when 'full'
+      assign h = '100svh'
+    when 'large'
+      assign h = '78svh'
+    when 'medium'
+      assign h = '60svh'
+  endcase
+
+  assign overlay_alpha = s.overlay_opacity | divided_by: 100.0
+  assign overlay_rgba = s.overlay_color | color_modify: 'alpha', overlay_alpha
+
+  assign gradient_alpha = s.gradient_opacity | divided_by: 100.0
+  assign gradient_rgba = '#000000' | color_modify: 'alpha', gradient_alpha
+-%}
+
+<style>
+  #{{ uid }} {
+    --hb-overlay: {{ overlay_rgba }};
+    --hb-gradient: {{ gradient_rgba }};
+    --hb-heading: {{ s.heading_color }};
+    --hb-text: {{ s.text_color }};
+    --hb-btn-bg: {{ s.button_bg }};
+    --hb-btn-text: {{ s.button_text_color }};
+    --hb-h: {{ h }};
+    --hb-offset: 0px;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;            /* fallback for browsers without svh */
+    min-height: var(--hb-h);
+    display: flex;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* Fit inside the visible area below the announcement bar + header.
+     --hb-offset is measured by JS (sum of everything above this section). */
+  #{{ uid }}[data-subtract="true"] {
+    min-height: calc(100vh - var(--hb-offset));
+    min-height: calc(var(--hb-h) - var(--hb-offset));
+  }
+
+  /* ---- Media ---- */
+  #{{ uid }} .hb-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  #{{ uid }} .hb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.focal_point }};
+    display: block;
+  }
+  /* Dark overlay for legibility (flat + bottom gradient) */
+  #{{ uid }} .hb-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--hb-gradient) 0%, rgba(0,0,0,0) 55%),
+      var(--hb-overlay);
+    z-index: 1;
+  }
+
+  /* ---- Content ---- */
+  #{{ uid }} .hb-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    {% case s.content_vertical %}
+      {% when 'top' %}justify-content: flex-start;
+      {% when 'center' %}justify-content: center;
+      {% when 'bottom' %}justify-content: flex-end;
+    {% endcase %}
+  }
+  #{{ uid }} .hb-content {
+    display: flex;
+    flex-direction: column;
+    max-width: {{ s.content_width }}px;
+    {% case s.text_align %}
+      {% when 'left' %}align-items: flex-start; text-align: left; margin-right: auto;
+      {% when 'center' %}align-items: center; text-align: center; margin-left: auto; margin-right: auto;
+      {% when 'right' %}align-items: flex-end; text-align: right; margin-left: auto;
+    {% endcase %}
+  }
+  #{{ uid }} .hb-content > * {
+    margin: 0;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hb-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #{{ uid }} .hb-content > *:nth-child(1) { animation-delay: 0.05s; }
+  #{{ uid }} .hb-content > *:nth-child(2) { animation-delay: 0.18s; }
+  #{{ uid }} .hb-content > *:nth-child(3) { animation-delay: 0.31s; }
+  @keyframes hb-rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #{{ uid }} .hb-content > * { opacity: 1; transform: none; animation: none; }
+  }
+
+  #{{ uid }} .hb-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hb-text);
+    opacity: 0.9;
+    margin-bottom: 1.1rem !important;
+  }
+  #{{ uid }} .hb-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: var(--hb-heading);
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  }
+  #{{ uid }} .hb-body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--hb-text);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 52ch;
+    margin-top: 1.25rem !important;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.2);
+  }
+  #{{ uid }} .hb-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    padding: 1.05rem 2.5rem;
+    border-radius: 999px;
+    background: var(--hb-btn-bg);
+    color: var(--hb-btn-text);
+    border: 1.5px solid var(--hb-btn-bg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  }
+  #{{ uid }} .hb-cta svg { width: 1.05em; height: 1.05em; transition: transform 0.25s ease; }
+  #{{ uid }} .hb-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5); }
+  #{{ uid }} .hb-cta:hover svg { transform: translateX(4px); }
+
+  #{{ uid }} .hb-cta--outline {
+    background: transparent;
+    color: var(--hb-btn-text);
+    border-color: var(--hb-btn-text);
+  }
+  #{{ uid }} .hb-cta--outline:hover {
+    background: var(--hb-btn-text);
+    color: var(--hb-btn-bg);
+  }
+
+  /* ---- Mobile ---- */
+  @media screen and (max-width: 749px) {
+    #{{ uid }} .hb-inner { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    #{{ uid }} .hb-content { max-width: 100%; }
+    #{{ uid }} .hb-cta { font-size: 1.05rem; }
+    #{{ uid }}[data-btn-fullwidth="true"] .hb-cta { width: 100%; justify-content: center; }
+    {% if s.text_align == 'center' %}#{{ uid }} .hb-body { margin-left: auto; margin-right: auto; }{% endif %}
+  }
+</style>
+
+<section
+  id="{{ uid }}"
+  class="hero-banner"
+  data-subtract="{% if s.subtract_header %}true{% else %}false{% endif %}"
+  data-btn-fullwidth="{% if s.button_full_width_mobile %}true{% else %}false{% endif %}">
+
+  <div class="hb-media">
+    {%- if desk != blank -%}
+      {%- assign d_alt = desk.alt | default: s.heading | escape -%}
+      <picture>
+        {%- if mob != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {{ mob | image_url: width: 450 }} 450w,
+              {{ mob | image_url: width: 600 }} 600w,
+              {{ mob | image_url: width: 750 }} 750w,
+              {{ mob | image_url: width: 900 }} 900w,
+              {{ mob | image_url: width: 1100 }} 1100w,
+              {{ mob | image_url: width: 1400 }} 1400w"
+            sizes="100vw">
+        {%- endif -%}
+        <img
+          class="hb-img"
+          src="{{ desk | image_url: width: 1500 }}"
+          srcset="
+            {{ desk | image_url: width: 750 }} 750w,
+            {{ desk | image_url: width: 1100 }} 1100w,
+            {{ desk | image_url: width: 1500 }} 1500w,
+            {{ desk | image_url: width: 1800 }} 1800w,
+            {{ desk | image_url: width: 2200 }} 2200w,
+            {{ desk | image_url: width: 2800 }} 2800w,
+            {{ desk | image_url: width: 3500 }} 3500w"
+          sizes="100vw"
+          width="{{ desk.width }}"
+          height="{{ desk.height }}"
+          alt="{{ d_alt }}"
+          {% if s.priority_loading %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'hb-img hb-img--placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="hb-inner page-width">
+    <div class="hb-content">
+      {%- if s.eyebrow != blank -%}
+        <p class="hb-eyebrow">{{ s.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if s.heading != blank -%}
+        <h2 class="hb-heading">{{ s.heading }}</h2>
+      {%- endif -%}
+
+      {%- if s.body != blank -%}
+        <div class="hb-body">{{ s.body }}</div>
+      {%- endif -%}
+
+      {%- if s.button_label != blank -%}
+        <a
+          href="{{ s.button_link | default: '#' }}"
+          class="hb-cta{% if s.button_style == 'outline' %} hb-cta--outline{% endif %}">
+          {{ s.button_label }}
+          {%- if s.button_arrow -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var el = document.getElementById('{{ uid }}');
+    if (!el || el.dataset.subtract !== 'true') return;
+
+    // Distance from the very top of the document to this section = the combined
+    // height of everything stacked above it (announcement bar + header). We
+    // subtract that from the viewport so the banner fills exactly the area the
+    // visitor can see on load, without spilling below the fold.
+    function setOffset() {
+      var top = el.getBoundingClientRect().top + window.pageYOffset;
+      el.style.setProperty('--hb-offset', Math.max(0, Math.round(top)) + 'px');
+    }
+
+    setOffset();
+    window.addEventListener('resize', setOffset, { passive: true });
+    window.addEventListener('load', setOffset);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(setOffset);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero-banner",
+  "tag": "section",
+  "class": "section-hero-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Bilder"
+    },
+    {
+      "type": "paragraph",
+      "content": "Last opp et eget mobilbilde for best resultat. Hvis det står tomt, brukes desktop-bildet også på mobil."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bilde – desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Bilde – mobil (valgfri)"
+    },
+    {
+      "type": "select",
+      "id": "focal_point",
+      "label": "Bildefokus",
+      "info": "Hvilken del av bildet som holdes synlig når det beskjæres.",
+      "options": [
+        { "value": "center", "label": "Midten" },
+        { "value": "top", "label": "Topp" },
+        { "value": "bottom", "label": "Bunn" },
+        { "value": "left", "label": "Venstre" },
+        { "value": "right", "label": "Høyre" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "priority_loading",
+      "label": "Last inn med prioritet",
+      "info": "Skru på når banneret er øverst på siden (raskere visning). Skru av hvis seksjonen ligger lenger ned.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Høyde"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Bannerhøyde",
+      "options": [
+        { "value": "full", "label": "Hele skjermen" },
+        { "value": "large", "label": "Stor (78%)" },
+        { "value": "medium", "label": "Medium (60%)" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "checkbox",
+      "id": "subtract_header",
+      "label": "Tilpass til synlig skjerm",
+      "info": "Trekker fra høyden på annonsebar + header slik at banneret fyller akkurat det synlige området uten å gå utenfor skjermen. Anbefales når banneret er øverst på siden.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Tekst"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Liten overskrift",
+      "default": "Browniebit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Håndlagde brownies for de søte øyeblikkene"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Brødtekst",
+      "default": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Knapp"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Knappetekst",
+      "default": "Handle nå"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Knappelenke"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Knappestil",
+      "options": [
+        { "value": "solid", "label": "Fylt" },
+        { "value": "outline", "label": "Omriss" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_arrow",
+      "label": "Vis pil på knappen",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "button_full_width_mobile",
+      "label": "Full bredde på mobil",
+      "info": "Av: knappen tilpasser seg teksten (som på desktop). På: knappen fyller hele bredden.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Plassering"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertikal plassering",
+      "options": [
+        { "value": "top", "label": "Topp" },
+        { "value": "center", "label": "Midten" },
+        { "value": "bottom", "label": "Bunn" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Justering",
+      "options": [
+        { "value": "left", "label": "Venstre" },
+        { "value": "center", "label": "Midtstilt" },
+        { "value": "right", "label": "Høyre" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Maks bredde på tekst",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "header",
+      "content": "Farger"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Overskrift",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Tekst",
+      "default": "#F7F0E3"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlegg",
+      "default": "#2A0E16"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlegg – styrke (hele bildet)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "gradient_opacity",
+      "label": "Overlegg – gradient (nederst)",
+      "info": "Mørkner bunnen av bildet for bedre lesbarhet på tekst og knapp.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Knapp – bakgrunn",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Knapp – tekst",
+      "default": "#F7F0E3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero-banner"
+    }
+  ]
+}
+{% endschema %}
