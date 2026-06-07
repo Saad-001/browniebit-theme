@@ -9,48 +9,6 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "buttons_eL7T9G": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Bestill nå",
-            "button_link_1": "shopify://products/personlig-brownie-med-tekst",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": true
-          }
-        },
-        "text_96PAca": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Gi kundene mer informasjon om bannerbildet/-bildene eller innholdet i malen.",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "buttons_eL7T9G",
-        "text_96PAca"
-      ],
-      "disabled": true,
-      "settings": {
-        "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._02.24.02.png",
-        "image_overlay_opacity": 0,
-        "image_height": "medium",
-        "image_behavior": "none",
-        "desktop_content_position": "top-left",
-        "desktop_content_alignment": "left",
-        "show_text_box": false,
-        "color_scheme": "scheme-1",
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "left",
-        "show_text_below": false
-      }
-    },
     "hero_banner_tUfHPk": {
       "type": "hero-banner",
       "name": "Hero-banner",
@@ -59,6 +17,7 @@
         "focal_point": "center",
         "priority_loading": true,
         "height": "full",
+        "subtract_header": true,
         "eyebrow": "Browniebit",
         "heading": "Håndlagde brownies for de søte øyeblikkene",
         "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
@@ -66,15 +25,17 @@
         "button_link": "shopify://products/personlig-brownie-med-tekst",
         "button_style": "outline",
         "button_arrow": true,
+        "button_full_width_mobile": false,
         "content_vertical": "bottom",
         "text_align": "left",
         "content_width": 600,
-        "heading_color": "#FFFFFF",
-        "text_color": "#F7F0E3",
-        "overlay_color": "#2A0E16",
+        "heading_color": "#ffffff",
+        "text_color": "#f7f0e3",
+        "overlay_color": "#2a0e16",
         "overlay_opacity": 30,
-        "button_bg": "#5C1A2E",
-        "button_text_color": "#F7F0E3"
+        "gradient_opacity": 35,
+        "button_bg": "#5c1a2e",
+        "button_text_color": "#f7f0e3"
       }
     },
     "hotpick_LFKcbE": {
@@ -144,7 +105,7 @@
         "peek_mobile": true,
         "show_arrows": true,
         "show_dots": true,
-        "autoplay": true,
+        "autoplay": false,
         "autoplay_speed": 3,
         "card_style": "standard",
         "image_ratio": "square",
@@ -207,53 +168,11 @@
         "card_image": "shopify://shop_images/IMG_2202_2.jpg",
         "card_label": "",
         "card_quote": "\"Gratulerer med dagen, Mia ♥\"",
+        "eyebrow": "Personlig brownie",
         "heading": "Fordi noen fortjener mer enn en blomsterbukett",
         "description": "Skriv navnet, datoen eller internvitsen. Vi gjør brownien personlig 🤎",
         "button_text": "Bestill personalisert slab",
         "button_link": "shopify://products/personlig-brownie-med-tekst",
-        "burgundy_color": "#5c1a2e",
-        "cream_color": "#f7f0e3",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "review_nezXRW": {
-      "type": "review",
-      "blocks": {
-        "review_tinJkL": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "quote": "Perfekt vertinnegave! Brownien var både personlig og utrolig god. Den så kjempefin ut på bordet, smakte skikkelig fudgy og alle elsket de. Kommer til å bli bestilt igjen.",
-            "name": "Bisal"
-          }
-        },
-        "review_panekB": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "quote": "Perfekt gave når man vil gi noe litt personlig, men samtidig lettvint. Brownien smakte utrolig godt og så kjempefin ut.",
-            "name": "Laila"
-          }
-        },
-        "review_PfQhDK": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "quote": "Innpakningen var så vakker at jeg nesten ikke ville åpne den. Og den smakte helt fantastisk!",
-            "name": "Sara M."
-          }
-        }
-      },
-      "block_order": [
-        "review_tinJkL",
-        "review_panekB",
-        "review_PfQhDK"
-      ],
-      "disabled": true,
-      "name": "Kundeanmeldelser",
-      "settings": {
-        "heading": "Hva kundene sier",
         "burgundy_color": "#5c1a2e",
         "cream_color": "#f7f0e3",
         "padding_top": 40,
@@ -305,7 +224,9 @@
         "verified_label": "Verifisert kjøp",
         "show_arrows": true,
         "autoplay": true,
-        "autoplay_speed": 5
+        "autoplay_speed": 5,
+        "padding_top": 36,
+        "padding_bottom": 64
       }
     },
     "ommeg_NtPBTV": {
@@ -347,12 +268,10 @@
     }
   },
   "order": [
-    "image_banner",
     "hero_banner_tUfHPk",
     "hotpick_LFKcbE",
     "saa_enkelt_er_det_TEnFNN",
     "personal_heor_Q3nfQP",
-    "review_nezXRW",
     "social_proof_reviews_pBWWjj",
     "ommeg_NtPBTV",
     "kontakt_4BhnPU"

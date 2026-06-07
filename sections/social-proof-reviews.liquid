@@ -26,9 +26,8 @@ slideshow below (auto-advancing, dot navigation, swipe on mobile).
 
     font-family: 'DM Sans', sans-serif;
     color: var(--sp-text);
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 56px 48px 64px;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
     line-height: 1.5;
     text-align: center;
   }
@@ -37,11 +36,11 @@ slideshow below (auto-advancing, dot navigation, swipe on mobile).
   #shopify-section-{{ sp_id }} .sp-heading {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
-    font-size: clamp(26px, 3vw, 36px);
-    letter-spacing: 0.5px;
-    color: var(--burgundy-deep);
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.01em;
+    color: var(--burgundy);
     margin: 0 0 6px;
-    line-height: 1.15;
+    line-height: 1.1;
   }
   #shopify-section-{{ sp_id }} .sp-subheading {
     font-size: 15px;
@@ -226,7 +225,10 @@ slideshow below (auto-advancing, dot navigation, swipe on mobile).
   }
 
   @media (max-width: 900px) {
-    #shopify-section-{{ sp_id }} .sp-social { padding: 40px 20px 48px; }
+    #shopify-section-{{ sp_id }} .sp-social {
+      padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+    }
     #shopify-section-{{ sp_id }} .sp-stat-card { padding: 24px 32px; margin-bottom: 34px; }
     #shopify-section-{{ sp_id }} .sp-stars svg { width: 23px; height: 23px; }
     #shopify-section-{{ sp_id }} .sp-rating { font-size: 34px; }
@@ -245,7 +247,7 @@ slideshow below (auto-advancing, dot navigation, swipe on mobile).
   }
 </style>
 
-<div class="sp-social"
+<div class="sp-social page-width"
      data-sp-slideshow
      data-autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
      data-interval="{{ section.settings.autoplay_speed | times: 1000 }}">
@@ -503,6 +505,30 @@ slideshow below (auto-advancing, dot navigation, swipe on mobile).
       "step": 1,
       "unit": "s",
       "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Avstand (padding)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding topp",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bunn",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
     }
   ],
   "blocks": [

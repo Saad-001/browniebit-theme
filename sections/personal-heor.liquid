@@ -1,89 +1,183 @@
 {%- liquid
   assign burgundy = section.settings.burgundy_color
   assign cream = section.settings.cream_color
-  assign cream_muted = burgundy | color_modify: 'alpha', 0.55
-  assign card_muted = cream | color_modify: 'alpha', 0.55
+
+  assign burgundy_deep = burgundy | color_darken: 10
+  assign muted = burgundy | color_modify: 'alpha', 0.65
+  assign accent = burgundy | color_modify: 'alpha', 0.08
+  assign hairline = burgundy | color_modify: 'alpha', 0.12
+
+  assign card_image = section.settings.card_image
   assign section_id = 'hero-' | append: section.id
 -%}
 
 <style>
   #{{ section_id }} {
     --h-burgundy: {{ burgundy }};
+    --h-burgundy-deep: {{ burgundy_deep }};
     --h-cream: {{ cream }};
-    --h-cream-muted: {{ cream_muted }};
-    --h-card-muted: {{ card_muted }};
+    --h-muted: {{ muted }};
+    --h-accent: {{ accent }};
+    --h-hairline: {{ hairline }};
+
     background: var(--h-cream);
-    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
     font-family: 'Inter', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  #{{ section_id }} * { box-sizing: border-box; }
+
+  /* Soft decorative glows — same language as sibling sections */
+  #{{ section_id }}::before,
+  #{{ section_id }}::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #{{ section_id }}::before {
+    top: -180px; right: -160px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.05 }} 0%, transparent 70%);
+  }
+  #{{ section_id }}::after {
+    bottom: -200px; left: -180px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.04 }} 0%, transparent 70%);
   }
 
-  #{{ section_id }} .h-container {
-    max-width: 1280px;
-    margin: 0 auto;
+  #{{ section_id }} .h-inner {
+    position: relative;
+    z-index: 1;
+  }
+  #{{ section_id }} .h-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
+    gap: 64px;
     align-items: center;
   }
 
+  /* ---------- Left: quote / image card ---------- */
   #{{ section_id }} .h-card {
-    background: var(--h-burgundy);
-    border-radius: 20px;
-    padding: 96px 48px;
-    min-height: 460px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    min-height: 500px;
+    padding: 56px 48px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    {%- if section.settings.card_image != blank -%}
-      background-image: url('{{ section.settings.card_image | image_url: width: 1200 }}');
-      background-size: cover;
-      background-position: center;
-    {%- endif -%}
+    background: linear-gradient(150deg, var(--h-burgundy) 0%, var(--h-burgundy-deep) 100%);
   }
-
+  #{{ section_id }} .h-card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 0.7s ease;
+  }
+  #{{ section_id }} .h-card:hover .h-card-img { transform: scale(1.04); }
+  #{{ section_id }} .h-card-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(165deg,
+      {{ burgundy | color_modify: 'alpha', 0.5 }} 0%,
+      {{ burgundy_deep | color_modify: 'alpha', 0.82 }} 100%);
+  }
+  /* Thin inner frame for a finished, premium edge */
+  #{{ section_id }} .h-card::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: 0;
+  }
   #{{ section_id }} .h-card-label {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--h-card-muted);
-    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+    backdrop-filter: blur(2px);
   }
-
+  #{{ section_id }} .h-card-mark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 80px;
+    line-height: 0;
+    height: 34px;
+    color: rgba(255, 255, 255, 0.28);
+    margin-bottom: 8px;
+  }
   #{{ section_id }} .h-card-quote {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-weight: 500;
-    font-size: clamp(28px, 3.2vw, 42px);
-    line-height: 1.25;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.3;
     color: var(--h-cream);
     margin: 0;
     letter-spacing: -0.01em;
+    max-width: 460px;
+    text-shadow: 0 2px 18px {{ burgundy_deep | color_modify: 'alpha', 0.4 }};
   }
 
-  #{{ section_id }} .h-content {
-    max-width: 560px;
+  /* ---------- Right: content ---------- */
+  #{{ section_id }} .h-content { max-width: 560px; }
+  #{{ section_id }} .h-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--h-burgundy);
+    background: var(--h-accent);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 20px;
   }
-
+  #{{ section_id }} .h-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--h-burgundy);
+  }
   #{{ section_id }} .h-heading {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(36px, 4.4vw, 56px);
+    font-size: clamp(32px, 4vw, 52px);
     line-height: 1.1;
     color: var(--h-burgundy);
-    margin: 0 0 24px;
-    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    letter-spacing: -0.01em;
   }
-
   #{{ section_id }} .h-desc {
     font-size: 18px;
-    line-height: 1.55;
-    color: var(--h-cream-muted);
-    margin: 0 0 40px;
+    line-height: 1.6;
+    color: var(--h-muted);
+    margin: 0 0 36px;
+    max-width: 500px;
   }
-
   #{{ section_id }} .h-button {
     display: inline-flex;
     align-items: center;
@@ -91,86 +185,104 @@
     background: var(--h-burgundy);
     color: var(--h-cream);
     font-size: 16px;
-    font-weight: 500;
-    padding: 18px 36px;
-    border-radius: 8px;
+    font-weight: 600;
+    padding: 17px 34px;
+    border-radius: 999px;
     text-decoration: none;
+    box-shadow: 0 14px 30px -16px {{ burgundy | color_modify: 'alpha', 0.55 }};
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
-
   #{{ section_id }} .h-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px -12px {{ burgundy | color_modify: 'alpha', 0.4 }};
+    box-shadow: 0 18px 36px -16px {{ burgundy | color_modify: 'alpha', 0.6 }};
+  }
+  #{{ section_id }} .h-button-arrow { transition: transform 0.3s ease; }
+  #{{ section_id }} .h-button:hover .h-button-arrow { transform: translateX(4px); }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 990px) {
+    #{{ section_id }} .h-grid { gap: 44px; }
+    #{{ section_id }} .h-card { min-height: 440px; padding: 48px 40px; }
   }
 
-  #{{ section_id }} .h-button-arrow {
-    transition: transform 0.3s ease;
-  }
-
-  #{{ section_id }} .h-button:hover .h-button-arrow {
-    transform: translateX(4px);
-  }
-
-  @media (max-width: 860px) {
+  /* ---------- Mobile ---------- */
+  @media (max-width: 749px) {
     #{{ section_id }} {
-      padding: 56px 18px 72px;
+      padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
     }
-    #{{ section_id }} .h-container {
+    #{{ section_id }} .h-grid {
       grid-template-columns: 1fr;
       gap: 32px;
     }
     #{{ section_id }} .h-card {
-      padding: 64px 28px;
-      min-height: 340px;
+      min-height: 360px;
+      padding: 44px 28px;
+      border-radius: 20px;
     }
-    #{{ section_id }} .h-card-label {
-      margin-bottom: 28px;
-    }
-    #{{ section_id }} .h-heading {
-      margin-bottom: 18px;
-    }
-    #{{ section_id }} .h-desc {
-      margin-bottom: 28px;
-      font-size: 16px;
-    }
-    #{{ section_id }} .h-button {
-      padding: 16px 28px;
-    }
+    #{{ section_id }} .h-card::after { inset: 10px; border-radius: 13px; }
+    #{{ section_id }} .h-content { max-width: 100%; }
+    #{{ section_id }} .h-heading { margin-bottom: 16px; }
+    #{{ section_id }} .h-desc { font-size: 16px; margin-bottom: 28px; }
+    #{{ section_id }} .h-button { padding: 15px 28px; }
   }
 </style>
 
 <section id="{{ section_id }}">
-  <div class="h-container">
+  <div class="h-inner page-width">
+    <div class="h-grid">
 
-    <div class="h-card">
-      {%- if section.settings.card_label != blank -%}
-        <div class="h-card-label">{{ section.settings.card_label }}</div>
-      {%- endif -%}
-      {%- if section.settings.card_quote != blank -%}
-        <p class="h-card-quote">{{ section.settings.card_quote }}</p>
-      {%- endif -%}
+      <div class="h-card">
+        {%- if card_image != blank -%}
+          <img
+            class="h-card-img"
+            src="{{ card_image | image_url: width: 900 }}"
+            srcset="{{ card_image | image_url: width: 600 }} 600w,
+                    {{ card_image | image_url: width: 900 }} 900w,
+                    {{ card_image | image_url: width: 1200 }} 1200w"
+            sizes="(max-width: 749px) 90vw, 45vw"
+            alt="{{ card_image.alt | default: section.settings.card_quote | escape }}"
+            loading="lazy"
+            width="{{ card_image.width }}"
+            height="{{ card_image.height }}">
+          <div class="h-card-scrim"></div>
+        {%- endif -%}
+
+        {%- if section.settings.card_label != blank -%}
+          <div class="h-card-label">{{ section.settings.card_label }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.card_quote != blank -%}
+          <div class="h-card-mark" aria-hidden="true">&ldquo;</div>
+          <p class="h-card-quote">{{ section.settings.card_quote }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="h-content">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="h-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="h-desc">{{ section.settings.description }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="h-button">
+            {{ section.settings.button_text }}
+            <svg class="h-button-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+
     </div>
-
-    <div class="h-content">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="h-heading">{{ section.settings.heading }}</h2>
-      {%- endif -%}
-
-      {%- if section.settings.description != blank -%}
-        <p class="h-desc">{{ section.settings.description }}</p>
-      {%- endif -%}
-
-      {%- if section.settings.button_text != blank -%}
-        <a href="{{ section.settings.button_link | default: '#' }}" class="h-button">
-          {{ section.settings.button_text }}
-          <svg class="h-button-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
-      {%- endif -%}
-    </div>
-
   </div>
 </section>
 
@@ -205,6 +317,12 @@
     {
       "type": "header",
       "content": "Høyre innhold"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Liten overskrift",
+      "default": "Personlig brownie"
     },
     {
       "type": "text",
@@ -247,13 +365,13 @@
     },
     {
       "type": "header",
-      "content": "Avstand"
+      "content": "Avstand (padding)"
     },
     {
       "type": "range",
       "id": "padding_top",
       "label": "Padding topp",
-      "min": 40,
+      "min": 0,
       "max": 200,
       "step": 10,
       "unit": "px",
@@ -263,7 +381,7 @@
       "type": "range",
       "id": "padding_bottom",
       "label": "Padding bunn",
-      "min": 40,
+      "min": 0,
       "max": 200,
       "step": 10,
       "unit": "px",
