@@ -1,0 +1,878 @@
+{%- comment -%}
+  Hero Slideshow — Browniebit
+  Premium full-screen slideshow that matches the Hero Banner look, with multiple
+  slides (blocks).
+
+  - Each slide can be an image OR a Shopify-hosted video.
+  - Each slide can be made clickable (the whole slide links somewhere) and/or
+    carry its own button.
+  - Separate desktop / mobile artwork per image slide (mobile optional).
+  - Auto-rotation (on/off + speed), navigation arrows (show/hide) and dots.
+  - Fills the visible viewport height like the Hero Banner (svh-based, with a
+    vh fallback for older browsers).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hs-' | append: section.id
+
+  case s.height
+    when 'full'
+      assign h = '100svh'
+    when 'large'
+      assign h = '78svh'
+    when 'medium'
+      assign h = '60svh'
+  endcase
+
+  assign overlay_alpha = s.overlay_opacity | divided_by: 100.0
+  assign overlay_rgba = s.overlay_color | color_modify: 'alpha', overlay_alpha
+
+  assign gradient_alpha = s.gradient_opacity | divided_by: 100.0
+  assign gradient_rgba = '#000000' | color_modify: 'alpha', gradient_alpha
+
+  assign slides = section.blocks
+-%}
+
+<style>
+  #{{ uid }} {
+    --hs-overlay: {{ overlay_rgba }};
+    --hs-gradient: {{ gradient_rgba }};
+    --hs-heading: {{ s.heading_color }};
+    --hs-text: {{ s.text_color }};
+    --hs-btn-bg: {{ s.button_bg }};
+    --hs-btn-text: {{ s.button_text_color }};
+    --hs-h: {{ h }};
+    --hs-offset: 0px;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;            /* fallback for browsers without svh */
+    min-height: var(--hs-h);
+    display: flex;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* Fit inside the visible area below the announcement bar + header.
+     --hs-offset is measured by JS (sum of everything above this section). */
+  #{{ uid }}[data-subtract="true"] {
+    min-height: calc(100vh - var(--hs-offset));
+    min-height: calc(var(--hs-h) - var(--hs-offset));
+  }
+
+  /* ---- Slides track ---- */
+  #{{ uid }} .hs-track {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  /* Drag affordance — class added by JS only when there is more than one slide. */
+  #{{ uid }}.hs-draggable { cursor: grab; touch-action: pan-y; }
+  #{{ uid }}.hs-draggable.is-dragging { cursor: grabbing; user-select: none; }
+
+  #{{ uid }} .hs-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease;
+    z-index: 0;
+  }
+  #{{ uid }} .hs-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+  /* When there is only one slide, keep it visible even without JS */
+  #{{ uid }}[data-count="1"] .hs-slide { opacity: 1; visibility: visible; }
+
+  /* ---- Media ---- */
+  #{{ uid }} .hs-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  #{{ uid }} .hs-img,
+  #{{ uid }} .hs-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Dark overlay for legibility (flat + bottom gradient) */
+  #{{ uid }} .hs-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--hs-gradient) 0%, rgba(0,0,0,0) 55%),
+      var(--hs-overlay);
+    z-index: 1;
+  }
+
+  /* Whole-slide clickable link — sits above media, below content/controls */
+  #{{ uid }} .hs-slide-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+  }
+
+  /* ---- Content ---- */
+  #{{ uid }} .hs-inner {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    /* Extra horizontal inset so the content keeps clear of the nav arrows. */
+    padding-left: 9rem;
+    padding-right: 9rem;
+    pointer-events: none;       /* let the slide-link receive background clicks */
+    {% case s.content_vertical %}
+      {% when 'top' %}justify-content: flex-start;
+      {% when 'center' %}justify-content: center;
+      {% when 'bottom' %}justify-content: flex-end;
+    {% endcase %}
+  }
+  #{{ uid }} .hs-content {
+    display: flex;
+    flex-direction: column;
+    max-width: {{ s.content_width }}px;
+    {% case s.text_align %}
+      {% when 'left' %}align-items: flex-start; text-align: left; margin-right: auto;
+      {% when 'center' %}align-items: center; text-align: center; margin-left: auto; margin-right: auto;
+      {% when 'right' %}align-items: flex-end; text-align: right; margin-left: auto;
+    {% endcase %}
+  }
+
+  /* Reveal animation — only runs for the active slide */
+  #{{ uid }} .hs-slide.is-active .hs-content > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hs-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  #{{ uid }} .hs-slide.is-active .hs-content > *:nth-child(1) { animation-delay: 0.15s; }
+  #{{ uid }} .hs-slide.is-active .hs-content > *:nth-child(2) { animation-delay: 0.28s; }
+  #{{ uid }} .hs-slide.is-active .hs-content > *:nth-child(3) { animation-delay: 0.41s; }
+  #{{ uid }} .hs-slide.is-active .hs-content > *:nth-child(4) { animation-delay: 0.54s; }
+  @keyframes hs-rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #{{ uid }} .hs-slide.is-active .hs-content > * { opacity: 1; transform: none; animation: none; }
+  }
+
+  #{{ uid }} .hs-eyebrow {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hs-text);
+    opacity: 0.9;
+    margin-bottom: 0.7rem;
+  }
+  #{{ uid }} .hs-heading {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: var(--hs-heading);
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  }
+  #{{ uid }} .hs-body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--hs-text);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 52ch;
+    margin-top: 0.85rem;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.2);
+  }
+  #{{ uid }} .hs-cta {
+    pointer-events: auto;       /* re-enable clicks inside the no-pointer inner */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    padding: 1.05rem 2.5rem;
+    border-radius: 999px;
+    background: var(--hs-btn-bg);
+    color: var(--hs-btn-text);
+    border: 1.5px solid var(--hs-btn-bg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  }
+  #{{ uid }} .hs-cta svg { width: 1.05em; height: 1.05em; transition: transform 0.25s ease; }
+  #{{ uid }} .hs-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5); }
+  #{{ uid }} .hs-cta:hover svg { transform: translateX(4px); }
+
+  #{{ uid }} .hs-cta--outline {
+    background: transparent;
+    color: var(--hs-btn-text);
+    border-color: var(--hs-btn-text);
+  }
+  #{{ uid }} .hs-cta--outline:hover {
+    background: var(--hs-btn-text);
+    color: var(--hs-btn-bg);
+  }
+
+  /* ---- Navigation arrows ---- */
+  #{{ uid }} .hs-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  #{{ uid }} .hs-arrow:hover { opacity: 1; }
+  #{{ uid }} .hs-arrow svg { width: 2.5rem; height: 2.5rem; }
+  #{{ uid }} .hs-arrow--prev { left: 1.5rem; }
+  #{{ uid }} .hs-arrow--next { right: 1.5rem; }
+  #{{ uid }} .hs-arrow--prev:hover { transform: translateY(-50%) translateX(-3px); }
+  #{{ uid }} .hs-arrow--next:hover { transform: translateY(-50%) translateX(3px); }
+
+  /* ---- Dots ---- */
+  #{{ uid }} .hs-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3.25rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  #{{ uid }} .hs-dot {
+    width: 8px;
+    height: 5px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+  }
+  #{{ uid }} .hs-dot:hover { background: rgba(255, 255, 255, 0.7); }
+  #{{ uid }} .hs-dot.is-active { width: 32px; background: #fff; }
+
+  /* ---- Mobile ---- */
+  @media screen and (max-width: 749px) {
+    #{{ uid }} .hs-inner { padding-top: 4.5rem; padding-bottom: 7rem; padding-left: 4rem; padding-right: 4rem; }
+    #{{ uid }} .hs-content { max-width: 100%; }
+    #{{ uid }} .hs-cta { font-size: 1.05rem; }
+    #{{ uid }}[data-btn-fullwidth="true"] .hs-cta { width: 100%; justify-content: center; }
+    #{{ uid }} .hs-arrow { padding: 0.3rem; }
+    #{{ uid }} .hs-arrow svg { width: 1.9rem; height: 1.9rem; }
+    #{{ uid }} .hs-arrow--prev { left: 0.25rem; }
+    #{{ uid }} .hs-arrow--next { right: 0.25rem; }
+    {% if s.text_align == 'center' %}#{{ uid }} .hs-body { margin-left: auto; margin-right: auto; }{% endif %}
+  }
+</style>
+
+<section
+  id="{{ uid }}"
+  class="hero-slideshow"
+  data-count="{{ slides.size }}"
+  data-autoplay="{% if s.autoplay %}true{% else %}false{% endif %}"
+  data-speed="{{ s.autoplay_speed | times: 1000 }}"
+  data-subtract="{% if s.subtract_header %}true{% else %}false{% endif %}"
+  data-btn-fullwidth="{% if s.button_full_width_mobile %}true{% else %}false{% endif %}">
+
+  <div class="hs-track">
+    {%- for block in slides -%}
+      {%- liquid
+        assign b = block.settings
+        assign desk = b.image
+        assign mob = b.image_mobile
+        if mob == blank
+          assign mob = desk
+        endif
+        assign is_video = false
+        if b.media_type == 'video' and b.video != blank
+          assign is_video = true
+        endif
+        assign has_button = false
+        if b.button_label != blank
+          assign has_button = true
+        endif
+      -%}
+
+      <div class="hs-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="hs-media">
+          {%- if is_video -%}
+            {{ b.video | video_tag: image_size: '1600x', loop: true, muted: true, controls: false, autoplay: false, preload: 'metadata' }}
+          {%- elsif desk != blank -%}
+            {%- assign d_alt = desk.alt | default: b.heading | escape -%}
+            <picture>
+              {%- if mob != blank -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="
+                    {{ mob | image_url: width: 450 }} 450w,
+                    {{ mob | image_url: width: 600 }} 600w,
+                    {{ mob | image_url: width: 750 }} 750w,
+                    {{ mob | image_url: width: 900 }} 900w,
+                    {{ mob | image_url: width: 1100 }} 1100w,
+                    {{ mob | image_url: width: 1400 }} 1400w"
+                  sizes="100vw">
+              {%- endif -%}
+              <img
+                class="hs-img"
+                style="object-position: {{ b.focal_point }};"
+                src="{{ desk | image_url: width: 1500 }}"
+                srcset="
+                  {{ desk | image_url: width: 750 }} 750w,
+                  {{ desk | image_url: width: 1100 }} 1100w,
+                  {{ desk | image_url: width: 1500 }} 1500w,
+                  {{ desk | image_url: width: 1800 }} 1800w,
+                  {{ desk | image_url: width: 2200 }} 2200w,
+                  {{ desk | image_url: width: 2800 }} 2800w,
+                  {{ desk | image_url: width: 3500 }} 3500w"
+                sizes="100vw"
+                width="{{ desk.width }}"
+                height="{{ desk.height }}"
+                alt="{{ d_alt }}"
+                {% if forloop.first and s.priority_loading %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            </picture>
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'hs-img hs-img--placeholder' }}
+          {%- endif -%}
+        </div>
+
+        {%- if b.slide_link != blank -%}
+          <a class="hs-slide-link" href="{{ b.slide_link }}" aria-label="{{ b.heading | default: 'Slide' | escape }}"></a>
+        {%- endif -%}
+
+        <div class="hs-inner page-width">
+          <div class="hs-content">
+            {%- if b.eyebrow != blank -%}
+              <p class="hs-eyebrow">{{ b.eyebrow }}</p>
+            {%- endif -%}
+
+            {%- if b.heading != blank -%}
+              <h2 class="hs-heading">{{ b.heading }}</h2>
+            {%- endif -%}
+
+            {%- if b.body != blank -%}
+              <div class="hs-body">{{ b.body }}</div>
+            {%- endif -%}
+
+            {%- if has_button -%}
+              <a
+                href="{{ b.button_link | default: '#' }}"
+                class="hs-cta{% if b.button_style == 'outline' %} hs-cta--outline{% endif %}">
+                {{ b.button_label }}
+                {%- if b.button_arrow -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if s.show_arrows and slides.size > 1 -%}
+    <button type="button" class="hs-arrow hs-arrow--prev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" y1="12" x2="4" y2="12"></line><polyline points="11 19 4 12 11 5"></polyline></svg>
+    </button>
+    <button type="button" class="hs-arrow hs-arrow--next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="20" y2="12"></line><polyline points="13 5 20 12 13 19"></polyline></svg>
+    </button>
+  {%- endif -%}
+
+  {%- if s.show_dots and slides.size > 1 -%}
+    <div class="hs-dots" role="tablist" aria-label="Slides">
+      {%- for block in slides -%}
+        <button type="button" class="hs-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('{{ uid }}');
+    if (!root) return;
+
+    /* ---- Fit to visible viewport (announcement bar + header subtract) ---- */
+    if (root.dataset.subtract === 'true') {
+      var setOffset = function () {
+        var top = root.getBoundingClientRect().top + window.pageYOffset;
+        root.style.setProperty('--hs-offset', Math.max(0, Math.round(top)) + 'px');
+      };
+      setOffset();
+      window.addEventListener('resize', setOffset, { passive: true });
+      window.addEventListener('load', setOffset);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setOffset);
+    }
+
+    /* ---- Slideshow ---- */
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.hs-slide'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.hs-dot'));
+    var prevBtn = root.querySelector('.hs-arrow--prev');
+    var nextBtn = root.querySelector('.hs-arrow--next');
+    if (slides.length < 2) {
+      // Still make sure a lone video plays.
+      playVideo(slides[0]);
+      return;
+    }
+
+    var current = 0;
+    var count = slides.length;
+    var autoplay = root.dataset.autoplay === 'true';
+    var speed = parseInt(root.dataset.speed, 10) || 5000;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null;
+
+    root.classList.add('hs-draggable');
+
+    function playVideo(slide) {
+      if (!slide) return;
+      var v = slide.querySelector('video');
+      if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    function pauseVideo(slide) {
+      if (!slide) return;
+      var v = slide.querySelector('video');
+      if (v) v.pause();
+    }
+
+    function goTo(index) {
+      index = (index + count) % count;
+      if (index === current) return;
+      var prevSlide = slides[current];
+      slides[current].classList.remove('is-active');
+      if (dots[current]) dots[current].classList.remove('is-active');
+      pauseVideo(prevSlide);
+
+      current = index;
+      slides[current].classList.add('is-active');
+      if (dots[current]) dots[current].classList.add('is-active');
+      playVideo(slides[current]);
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function start() {
+      if (!autoplay || reduceMotion) return;
+      stop();
+      timer = window.setInterval(next, speed);
+    }
+    function stop() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    }
+    function restart() { stop(); start(); }
+
+    if (nextBtn) nextBtn.addEventListener('click', function () { next(); restart(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restart(); });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goTo(parseInt(dot.dataset.index, 10) || 0);
+        restart();
+      });
+    });
+
+    // Pause auto-rotation while hovering / interacting (but never resume mid-drag).
+    function resume() { if (!dragging) start(); }
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', resume);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', resume);
+
+    // Pause when the tab is hidden to save resources.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    // Drag / swipe to change slides — one code path for mouse and touch via
+    // Pointer Events. While dragging, the active slide follows the pointer with
+    // resistance for a tactile feel, then crossfades (past threshold) or snaps
+    // back on release.
+    var dragId = null, startX = 0, startY = 0, dragging = false, didDrag = false, locked = false;
+    var DRAG_THRESHOLD = 60;   // px of travel needed to change slide
+    var TAP_SLOP = 6;          // px before a press counts as a drag (suppresses click)
+
+    function onPointerDown(e) {
+      if (e.button != null && e.button > 0) return;            // ignore right/middle click
+      if (e.target.closest('.hs-arrow, .hs-cta, .hs-dot')) return; // leave controls alone
+      dragId = e.pointerId;
+      startX = e.clientX; startY = e.clientY;
+      dragging = true; didDrag = false; locked = false;
+      stop();
+      try { root.setPointerCapture(dragId); } catch (err) {}
+    }
+
+    function onPointerMove(e) {
+      if (!dragging || e.pointerId !== dragId) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      // First meaningful move decides intent: a more-vertical gesture is a page
+      // scroll, so we bow out and let the browser handle it.
+      if (!locked) {
+        if (Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) return;
+        if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
+        locked = true; didDrag = true;
+        root.classList.add('is-dragging');
+      }
+    }
+
+    function endDrag(e) {
+      if (!dragging && !locked) return;
+      var wasLocked = locked;
+      var dx = (e.clientX || startX) - startX;
+      dragging = false; locked = false;
+      try { root.releasePointerCapture(dragId); } catch (err) {}
+      root.classList.remove('is-dragging');
+
+      if (wasLocked && Math.abs(dx) > DRAG_THRESHOLD) {
+        dx < 0 ? next() : prev();
+        restart();
+      } else {
+        start();
+      }
+    }
+
+    root.addEventListener('pointerdown', onPointerDown);
+    root.addEventListener('pointermove', onPointerMove);
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+
+    // Swallow the click that a browser fires after a drag, so a dragged
+    // slide-link doesn't navigate.
+    root.addEventListener('click', function (e) {
+      if (didDrag) { e.preventDefault(); e.stopPropagation(); didDrag = false; }
+    }, true);
+
+    playVideo(slides[0]);
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero-slideshow",
+  "tag": "section",
+  "class": "section-hero-slideshow",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Lysbildevisning"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Automatisk rotasjon",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Rotasjonshastighet",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6,
+      "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Vis navigasjonsknapper (piler)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Vis prikker",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "priority_loading",
+      "label": "Last inn første lysbilde med prioritet",
+      "info": "Skru på når seksjonen er øverst på siden (raskere visning).",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Høyde"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Bannerhøyde",
+      "options": [
+        { "value": "full", "label": "Hele skjermen" },
+        { "value": "large", "label": "Stor (78%)" },
+        { "value": "medium", "label": "Medium (60%)" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "checkbox",
+      "id": "subtract_header",
+      "label": "Tilpass til synlig skjerm",
+      "info": "Trekker fra høyden på annonsebar + header slik at banneret fyller akkurat det synlige området. Anbefales når seksjonen er øverst på siden.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Plassering"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertikal plassering",
+      "options": [
+        { "value": "top", "label": "Topp" },
+        { "value": "center", "label": "Midten" },
+        { "value": "bottom", "label": "Bunn" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Justering",
+      "options": [
+        { "value": "left", "label": "Venstre" },
+        { "value": "center", "label": "Midtstilt" },
+        { "value": "right", "label": "Høyre" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Maks bredde på tekst",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "checkbox",
+      "id": "button_full_width_mobile",
+      "label": "Knapp i full bredde på mobil",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Farger"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Overskrift",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Tekst",
+      "default": "#F7F0E3"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlegg",
+      "default": "#2A0E16"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlegg – styrke (hele bildet)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "gradient_opacity",
+      "label": "Overlegg – gradient (nederst)",
+      "info": "Mørkner bunnen for bedre lesbarhet på tekst og knapp.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Knapp – bakgrunn",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Knapp – tekst",
+      "default": "#F7F0E3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Lysbilde",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Media"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Medietype",
+          "options": [
+            { "value": "image", "label": "Bilde" },
+            { "value": "video", "label": "Video" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "paragraph",
+          "content": "Last opp et eget mobilbilde for best resultat.",
+          "visible_if": "{{ block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bilde – desktop",
+          "visible_if": "{{ block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Bilde – mobil (valgfri)",
+          "visible_if": "{{ block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "select",
+          "id": "focal_point",
+          "label": "Bildefokus",
+          "options": [
+            { "value": "center", "label": "Midten" },
+            { "value": "top", "label": "Topp" },
+            { "value": "bottom", "label": "Bunn" },
+            { "value": "left", "label": "Venstre" },
+            { "value": "right", "label": "Høyre" }
+          ],
+          "default": "center",
+          "visible_if": "{{ block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Spilles av uten lyd, i loop.",
+          "visible_if": "{{ block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "header",
+          "content": "Lenke"
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Lenke for hele lysbildet",
+          "info": "Gjør hele lysbildet klikkbart. Knappen under fungerer fortsatt separat."
+        },
+        {
+          "type": "header",
+          "content": "Tekst"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Liten overskrift"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Overskrift",
+          "default": "Håndlagde brownies"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Brødtekst"
+        },
+        {
+          "type": "header",
+          "content": "Knapp"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Knappetekst"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Knappelenke",
+          "visible_if": "{{ block.settings.button_label != blank }}"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Knappestil",
+          "options": [
+            { "value": "solid", "label": "Fylt" },
+            { "value": "outline", "label": "Omriss" }
+          ],
+          "default": "solid",
+          "visible_if": "{{ block.settings.button_label != blank }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_arrow",
+          "label": "Vis pil på knappen",
+          "default": true,
+          "visible_if": "{{ block.settings.button_label != blank }}"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero-slideshow",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

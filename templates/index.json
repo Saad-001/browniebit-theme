@@ -9,8 +9,85 @@
  */
 {
   "sections": {
+    "hero_slideshow_gTTFtF": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_zCPB8E": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "focal_point": "center",
+            "slide_link": "",
+            "eyebrow": "Browniebit",
+            "heading": "Håndlagde brownies",
+            "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
+            "button_label": "Browniebit",
+            "button_link": "",
+            "button_style": "outline",
+            "button_arrow": true
+          }
+        },
+        "slide_AfqNAX": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "focal_point": "center",
+            "slide_link": "",
+            "eyebrow": "Browniebit",
+            "heading": "Håndlagde brownies",
+            "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
+            "button_label": "Browniebit",
+            "button_link": "",
+            "button_style": "outline",
+            "button_arrow": true
+          }
+        },
+        "slide_zceYUz": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "focal_point": "center",
+            "slide_link": "",
+            "eyebrow": "Browniebit",
+            "heading": "Håndlagde brownies",
+            "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
+            "button_label": "Browniebit",
+            "button_link": "",
+            "button_style": "outline",
+            "button_arrow": true
+          }
+        }
+      },
+      "block_order": [
+        "slide_zCPB8E",
+        "slide_AfqNAX",
+        "slide_zceYUz"
+      ],
+      "name": "Hero-slideshow",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "show_arrows": true,
+        "show_dots": true,
+        "priority_loading": true,
+        "height": "full",
+        "subtract_header": true,
+        "content_vertical": "bottom",
+        "text_align": "left",
+        "content_width": 680,
+        "button_full_width_mobile": false,
+        "heading_color": "#ffffff",
+        "text_color": "#f7f0e3",
+        "overlay_color": "#2a0e16",
+        "overlay_opacity": 30,
+        "gradient_opacity": 35,
+        "button_bg": "#5c1a2e",
+        "button_text_color": "#f7f0e3"
+      }
+    },
     "hero_banner_tUfHPk": {
       "type": "hero-banner",
+      "disabled": true,
       "name": "Hero-banner",
       "settings": {
         "image": "shopify://shop_images/Edit_this_image_by_keeping_the_Nano_Banana_Pro_67010.jpg",
@@ -73,24 +150,12 @@
             "badge": "",
             "link": "shopify://products/personlig-brownie-med-tekst"
           }
-        },
-        "card_hUqP8k": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Skjermbilde2026-05-26kl.01.16.20.png",
-            "title": "Bursdagsbrownie",
-            "subtitle": "",
-            "price": "Fra 490 kr",
-            "badge": "",
-            "link": ""
-          }
         }
       },
       "block_order": [
         "card_dMKDpE",
         "card_Rgfxaj",
-        "card_RG8Ayh",
-        "card_hUqP8k"
+        "card_RG8Ayh"
       ],
       "name": "Hot Picks",
       "settings": {
@@ -98,7 +163,7 @@
         "subheading": "",
         "heading_align": "left",
         "layout_desktop": "grid",
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "peek_desktop": true,
         "layout_mobile": "slider",
         "columns_mobile": "1",
@@ -161,24 +226,6 @@
         "padding_bottom": 60
       }
     },
-    "personal_heor_Q3nfQP": {
-      "type": "personal-heor",
-      "name": "Personalisert hero",
-      "settings": {
-        "card_image": "shopify://shop_images/IMG_2202_2.jpg",
-        "card_label": "",
-        "card_quote": "\"Gratulerer med dagen, Mia ♥\"",
-        "eyebrow": "Personlig brownie",
-        "heading": "Fordi noen fortjener mer enn en blomsterbukett",
-        "description": "Skriv navnet, datoen eller internvitsen. Vi gjør brownien personlig 🤎",
-        "button_text": "Bestill personalisert slab",
-        "button_link": "shopify://products/personlig-brownie-med-tekst",
-        "burgundy_color": "#5c1a2e",
-        "cream_color": "#f7f0e3",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
     "social_proof_reviews_pBWWjj": {
       "type": "social-proof-reviews",
       "blocks": {
@@ -219,7 +266,7 @@
         "rating_number": "5.0",
         "rating_suffix": "/ 5",
         "star_count": 5,
-        "customer_count": "10 000+",
+        "customer_count": "60+",
         "customer_label": "fornøyde kunder",
         "verified_label": "Verifisert kjøp",
         "show_arrows": true,
@@ -227,6 +274,24 @@
         "autoplay_speed": 5,
         "padding_top": 36,
         "padding_bottom": 64
+      }
+    },
+    "personal_heor_Q3nfQP": {
+      "type": "personal-heor",
+      "name": "Personalisert hero",
+      "settings": {
+        "card_image": "shopify://shop_images/IMG_2202_2.jpg",
+        "card_label": "",
+        "card_quote": "\"Gratulerer med dagen, Mia ♥\"",
+        "eyebrow": "Personlig brownie",
+        "heading": "Fordi noen fortjener mer enn en blomsterbukett",
+        "description": "Skriv navnet, datoen eller internvitsen. Vi gjør brownien personlig 🤎",
+        "button_text": "Bestill personalisert slab",
+        "button_link": "shopify://products/personlig-brownie-med-tekst",
+        "burgundy_color": "#5c1a2e",
+        "cream_color": "#f7f0e3",
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "ommeg_NtPBTV": {
@@ -268,11 +333,12 @@
     }
   },
   "order": [
+    "hero_slideshow_gTTFtF",
     "hero_banner_tUfHPk",
     "hotpick_LFKcbE",
     "saa_enkelt_er_det_TEnFNN",
-    "personal_heor_Q3nfQP",
     "social_proof_reviews_pBWWjj",
+    "personal_heor_Q3nfQP",
     "ommeg_NtPBTV",
     "kontakt_4BhnPU"
   ]
