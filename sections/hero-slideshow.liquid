@@ -74,13 +74,16 @@
     inset: 0;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.9s ease;
+    /* Hold visibility until the fade completes so the outgoing slide stays
+       present through the crossfade (otherwise it vanishes instantly = flash). */
+    transition: opacity 1s ease-in-out, visibility 0s linear 1s;
     z-index: 0;
   }
   #{{ uid }} .hs-slide.is-active {
     opacity: 1;
     visibility: visible;
     z-index: 1;
+    transition: opacity 1s ease-in-out, visibility 0s linear 0s;
   }
   /* When there is only one slide, keep it visible even without JS */
   #{{ uid }}[data-count="1"] .hs-slide { opacity: 1; visibility: visible; }

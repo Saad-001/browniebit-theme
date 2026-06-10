@@ -69,6 +69,48 @@
       "block_order": [
         "judge_me_reviews_review_widget_tTpJ4M"
       ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "17811022774545a867": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_testimonials_carousel_BaWhQN": {
+          "type": "shopify://apps/judge-me-reviews/blocks/testimonials_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": true,
+            "reviews_selection": "all",
+            "products": [],
+            "star_rating": "all",
+            "max_reviews": 20,
+            "quote_marks_size": "small",
+            "product_name_text_size": "small",
+            "verified_badge_style": "text",
+            "card_height": "medium",
+            "text_size": "extra_small",
+            "stars_size": "small",
+            "arrows_position": "sides",
+            "max_width": 1400,
+            "corner_styling": "round",
+            "quote_marks_style": "serif",
+            "card_color": "#f7f0e3",
+            "stars_and_quote_marks_color": "#5c1a2e",
+            "text_color": "#5c1a2e",
+            "arrows_color": "#5c1a2e",
+            "show_border": false,
+            "border_color": "#5c1a2e",
+            "show_drop_shadow": true,
+            "transition_speed": 5,
+            "header_text": "Kundene Sier",
+            "show_average_rating": true
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_testimonials_carousel_BaWhQN"
+      ],
       "settings": {
         "include_margins": true
       }
@@ -96,6 +138,7 @@
   "order": [
     "main_product_LFNHEd",
     "17805485498855c099",
+    "17811022774545a867",
     "related-products"
   ]
 }

@@ -1,0 +1,648 @@
+{%- comment -%}
+  FAQ — Browniebit
+  Premium FAQ / accordion section that matches the Hero / Video-feature / Hot Picks look.
+
+  - Left intro column (eyebrow / heading / body) + optional lifestyle image.
+  - Right column is an accessible accordion: each question is a block with a
+    rich-text answer, an open-by-default toggle, and a smooth +/- expand.
+  - Single-open ("one at a time") or multi-open behaviour.
+  - Image is optional; layout collapses gracefully to 2-col / 1-col.
+  - Colours, image ratio/position, alignment and spacing are all editable.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'faq-' | append: section.id
+
+  assign burgundy = s.color_accent
+  assign muted = burgundy | color_modify: 'alpha', 0.65
+  assign hairline = burgundy | color_modify: 'alpha', 0.1
+
+  case s.image_ratio
+    when 'portrait'
+      assign ratio = '4 / 5'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    when 'square'
+      assign ratio = '1 / 1'
+    else
+      assign ratio = '3 / 4'
+  endcase
+
+  assign has_intro = false
+  if s.eyebrow != blank or s.heading != blank or s.body != blank
+    assign has_intro = true
+  endif
+  assign has_image = false
+  if s.image != blank or s.image_placeholder
+    assign has_image = true
+  endif
+
+  # Which regions are present — drives the grid layout at each breakpoint.
+  assign layout = 'list'
+  if has_intro and has_image
+    assign layout = 'full'
+  elsif has_intro
+    assign layout = 'intro'
+  elsif has_image
+    assign layout = 'image'
+  endif
+-%}
+
+<style>
+  #{{ uid }} {
+    --faq-bg: {{ s.color_background }};
+    --faq-card: {{ s.color_card }};
+    --faq-accent: {{ burgundy }};
+    --faq-muted: {{ muted }};
+    --faq-hairline: {{ hairline }};
+    --faq-ratio: {{ ratio }};
+    background: var(--faq-bg);
+    padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+  #{{ uid }} * { box-sizing: border-box; }
+
+  /* Soft decorative glows, same family as the other premium sections */
+  #{{ uid }}::before,
+  #{{ uid }}::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #{{ uid }}::before {
+    top: -180px; right: -160px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.04 }} 0%, transparent 70%);
+  }
+  #{{ uid }}::after {
+    bottom: -200px; left: -180px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, {{ burgundy | color_modify: 'alpha', 0.03 }} 0%, transparent 70%);
+  }
+
+  #{{ uid }} .faq-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 3.5vw, 4rem);
+    align-items: start;
+  }
+
+  /* ------- Medium screens (≥990px): two columns -------
+     Intro + image stack in a comfortable left column, accordion fills the right.
+     This avoids the cramped 3-up squeeze that made the heading wrap and the
+     image look squished. */
+  @media screen and (min-width: 990px) {
+    #{{ uid }}[data-layout="full"] .faq-inner {
+      grid-template-columns: minmax(260px, 1fr) 1.55fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "aside list"
+        "media list";
+      row-gap: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    #{{ uid }}[data-layout="intro"] .faq-inner {
+      grid-template-columns: minmax(260px, 1fr) 1.6fr;
+      grid-template-areas: "aside list";
+    }
+    #{{ uid }}[data-layout="image"] .faq-inner {
+      grid-template-columns: minmax(260px, 1fr) 1.6fr;
+      grid-template-areas: "media list";
+    }
+    #{{ uid }} .faq-aside { grid-area: aside; }
+    #{{ uid }} .faq-media { grid-area: media; }
+    #{{ uid }} .faq-list  { grid-area: list; align-self: stretch; }
+  }
+
+  /* In the medium two-column tier the image flexes to fill the leftover height
+     beside the accordion, so the columns bottom-align (no empty gap when there
+     are only a few questions). The wide 3-column tier keeps the natural ratio.
+     The <img> is taken absolute so its natural height can't re-inflate the row. */
+  @media screen and (min-width: 990px) and (max-width: 1279px) {
+    #{{ uid }}[data-layout="full"] .faq-media {
+      aspect-ratio: auto;
+      align-self: stretch;
+      min-height: 260px;
+    }
+    #{{ uid }}[data-layout="full"] .faq-media img,
+    #{{ uid }}[data-layout="full"] .faq-media svg {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  /* ------- Wide screens (≥1280px): true three-column layout ------- */
+  @media screen and (min-width: 1280px) {
+    #{{ uid }}[data-layout="full"] .faq-inner {
+      grid-template-columns: 1fr 1.05fr 1.7fr;
+      grid-template-areas: "aside media list";
+      column-gap: clamp(1.5rem, 2.4vw, 2.75rem);
+    }
+    #{{ uid }}[data-layout="full"][data-image-pos="right"] .faq-inner {
+      grid-template-columns: 1fr 1.7fr 1.05fr;
+      grid-template-areas: "aside list media";
+    }
+  }
+
+  /* ---- Intro ---- */
+  #{{ uid }} .faq-aside { align-self: start; }
+  #{{ uid }} .faq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--faq-accent);
+    background: {{ burgundy | color_modify: 'alpha', 0.08 }};
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  #{{ uid }} .faq-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--faq-accent);
+  }
+  #{{ uid }} .faq-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--faq-accent);
+    margin: 0;
+  }
+  #{{ uid }} .faq-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--faq-muted);
+    margin: 16px 0 0;
+    max-width: 42ch;
+  }
+  #{{ uid }} .faq-body > *:first-child { margin-top: 0; }
+  #{{ uid }} .faq-body > *:last-child { margin-bottom: 0; }
+  #{{ uid }} .faq-body a { color: var(--faq-accent); }
+
+  /* ---- Image ---- */
+  #{{ uid }} .faq-media {
+    position: relative;
+    aspect-ratio: var(--faq-ratio);
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff 0%, #efe5cf 100%);
+    border: 1px solid var(--faq-hairline);
+    box-shadow: 0 30px 70px -34px {{ burgundy | color_modify: 'alpha', 0.45 }};
+  }
+  #{{ uid }} .faq-media img,
+  #{{ uid }} .faq-media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.image_focal }};
+    display: block;
+  }
+
+  /* ---- Accordion ---- */
+  #{{ uid }} .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  #{{ uid }} .faq-item {
+    background: var(--faq-card);
+    border: 1px solid var(--faq-hairline);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  #{{ uid }} .faq-item[data-open="true"] {
+    border-color: {{ burgundy | color_modify: 'alpha', 0.22 }};
+    box-shadow: 0 18px 44px -30px {{ burgundy | color_modify: 'alpha', 0.4 }};
+  }
+  #{{ uid }} .faq-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 22px 24px;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    color: var(--faq-accent);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(17px, 1.4vw, 20px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  #{{ uid }} .faq-trigger:focus-visible {
+    outline: 2px solid var(--faq-accent);
+    outline-offset: -3px;
+    border-radius: 18px;
+  }
+
+  /* +/- icon */
+  #{{ uid }} .faq-icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+  }
+  #{{ uid }} .faq-icon::before,
+  #{{ uid }} .faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--faq-accent);
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+  #{{ uid }} .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  #{{ uid }} .faq-item[data-open="true"] .faq-icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(0deg); }
+
+  /* Smooth expand via grid-template-rows (0fr -> 1fr) */
+  #{{ uid }} .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #{{ uid }} .faq-item[data-open="true"] .faq-answer { grid-template-rows: 1fr; }
+  #{{ uid }} .faq-answer-inner { overflow: hidden; }
+  #{{ uid }} .faq-answer-text {
+    padding: 0 24px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--faq-muted);
+  }
+  #{{ uid }} .faq-answer-text > *:first-child { margin-top: 0; }
+  #{{ uid }} .faq-answer-text > *:last-child { margin-bottom: 0; }
+  #{{ uid }} .faq-answer-text a { color: var(--faq-accent); }
+  /* Hairline above the answer, like the reference */
+  #{{ uid }} .faq-answer-text::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--faq-hairline);
+    margin: 0 0 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{{ uid }} .faq-answer,
+    #{{ uid }} .faq-icon::before,
+    #{{ uid }} .faq-icon::after { transition: none; }
+  }
+
+  /* ---- Tablet / mobile ---- */
+  @media screen and (max-width: 989px) {
+    #{{ uid }} .faq-inner { grid-template-columns: 1fr; gap: 2rem; }
+    #{{ uid }} .faq-body { max-width: 100%; }
+    /* Stacked single column — keep the image from becoming a tall, awkward strip */
+    #{{ uid }} .faq-media { max-width: 480px; margin-left: auto; margin-right: auto; }
+    {% if s.heading_align_mobile == 'center' %}
+      #{{ uid }} .faq-aside { text-align: center; }
+      #{{ uid }} .faq-body { margin-left: auto; margin-right: auto; }
+    {% endif %}
+  }
+  @media screen and (max-width: 749px) {
+    #{{ uid }} .faq-trigger { padding: 18px 18px; }
+    #{{ uid }} .faq-answer-text { padding: 0 18px 18px; }
+    #{{ uid }} .faq-media { border-radius: 18px; }
+  }
+</style>
+
+<section
+  id="{{ uid }}"
+  class="faq-section"
+  data-layout="{{ layout }}"
+  data-image-pos="{{ s.image_position }}"
+  data-single="{% if s.single_open %}true{% else %}false{% endif %}">
+  <div class="faq-inner page-width">
+
+    {%- if has_intro -%}
+      <div class="faq-aside">
+        {%- if s.eyebrow != blank -%}
+          <span class="faq-eyebrow">{{ s.eyebrow }}</span>
+        {%- endif -%}
+        {%- if s.heading != blank -%}
+          <h2 class="faq-heading">{{ s.heading }}</h2>
+        {%- endif -%}
+        {%- if s.body != blank -%}
+          <div class="faq-body">{{ s.body }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if has_image -%}
+      <div class="faq-media">
+        {%- if s.image != blank -%}
+          <img
+            src="{{ s.image | image_url: width: 900 }}"
+            srcset="{{ s.image | image_url: width: 500 }} 500w,
+                    {{ s.image | image_url: width: 700 }} 700w,
+                    {{ s.image | image_url: width: 900 }} 900w,
+                    {{ s.image | image_url: width: 1200 }} 1200w"
+            sizes="(max-width: 989px) 90vw, 30vw"
+            alt="{{ s.image.alt | default: s.heading | escape }}"
+            width="{{ s.image.width }}"
+            height="{{ s.image.height }}"
+            loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        {%- assign open = false -%}
+        {%- if block.settings.open_by_default -%}{%- assign open = true -%}{%- endif -%}
+        <div class="faq-item" data-open="{{ open }}" {{ block.shopify_attributes }}>
+          <button
+            type="button"
+            class="faq-trigger"
+            id="{{ uid }}-q-{{ forloop.index }}"
+            aria-expanded="{{ open }}"
+            aria-controls="{{ uid }}-a-{{ forloop.index }}">
+            <span class="faq-question">{{ block.settings.question }}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="{{ uid }}-a-{{ forloop.index }}"
+            role="region"
+            aria-labelledby="{{ uid }}-q-{{ forloop.index }}">
+            <div class="faq-answer-inner">
+              <div class="faq-answer-text">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('{{ uid }}');
+    if (!root) return;
+
+    var single = root.dataset.single === 'true';
+    var items = Array.prototype.slice.call(root.querySelectorAll('.faq-item'));
+
+    function setOpen(item, open) {
+      item.dataset.open = open ? 'true' : 'false';
+      var trigger = item.querySelector('.faq-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    items.forEach(function (item) {
+      var trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        var willOpen = item.dataset.open !== 'true';
+        if (single && willOpen) {
+          items.forEach(function (other) { if (other !== item) setOpen(other, false); });
+        }
+        setOpen(item, willOpen);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "section-faq",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Liten overskrift",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tittel",
+      "default": "Har du spørsmål?"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Tekst under tittel",
+      "default": "<p>Finn alt du trenger å vite om våre brownies, levering og bestilling.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Bilde (valgfritt)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bilde"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_placeholder",
+      "label": "Vis plassholder når bilde mangler",
+      "info": "Nyttig mens du designer. Skru av for å skjule bildekolonnen helt.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Bildets plassering (desktop)",
+      "options": [
+        { "value": "left", "label": "Mellom tekst og spørsmål" },
+        { "value": "right", "label": "Til høyre for spørsmål" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Bildeformat",
+      "options": [
+        { "value": "tall", "label": "Høyt (3:4)" },
+        { "value": "portrait", "label": "Portrett (4:5)" },
+        { "value": "square", "label": "Kvadrat (1:1)" },
+        { "value": "landscape", "label": "Liggende (4:3)" }
+      ],
+      "default": "tall"
+    },
+    {
+      "type": "select",
+      "id": "image_focal",
+      "label": "Bildefokus",
+      "options": [
+        { "value": "center", "label": "Midten" },
+        { "value": "top", "label": "Topp" },
+        { "value": "bottom", "label": "Bunn" },
+        { "value": "left", "label": "Venstre" },
+        { "value": "right", "label": "Høyre" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Oppførsel"
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Åpne kun ett spørsmål om gangen",
+      "info": "Når et nytt spørsmål åpnes, lukkes de andre automatisk.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "heading_align_mobile",
+      "label": "Justering av intro på mobil",
+      "options": [
+        { "value": "left", "label": "Venstre" },
+        { "value": "center", "label": "Midtstilt" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Farger"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Bakgrunn",
+      "default": "#FBF1EF"
+    },
+    {
+      "type": "color",
+      "id": "color_card",
+      "label": "Kort (spørsmål)",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Tekst og aksent",
+      "default": "#5C1A2E"
+    },
+    {
+      "type": "header",
+      "content": "Avstand"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding topp",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bunn",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Spørsmål",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Spørsmål",
+          "default": "Kan jeg velge leveringsdato?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Svar",
+          "default": "<p>Ja! Du kan velge ønsket leveringsdato i kassen. Vi anbefaler å velge en dato én virkedag tidligere for å være sikker på at bestillingen kommer i tide.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Åpen som standard",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Kan jeg velge leveringsdato?",
+            "answer": "<p>Ja! Du kan velge ønsket leveringsdato i kassen. Vi anbefaler å velge en dato én virkedag tidligere for å være sikker på at bestillingen kommer i tide.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Hvor lenge holder browniene seg ferske?",
+            "answer": "<p>Browniene holder seg saftige i opptil 7 dager ved romtemperatur i den forseglede emballasjen. De kan også fryses i opptil 3 måneder.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Er de trygge under levering?",
+            "answer": "<p>Absolutt. Vi pakker hver bestilling i beskyttende emballasje som holder browniene hele og ferske hele veien hjem til deg.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Hvilke leveringsalternativer har dere?",
+            "answer": "<p>Vi sender med Posten over hele landet, og tilbyr henting hos oss. Fraktkostnaden vises i kassen.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Er emballasjen bærekraftig?",
+            "answer": "<p>Ja – emballasjen vår er resirkulerbar og valgt med tanke på både ferskhet og miljø.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

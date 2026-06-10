@@ -18,28 +18,28 @@
           "type": "link",
           "settings": {
             "label": "Hjem",
-            "link": ""
+            "link": "/"
           }
         },
         "link_YnzCDC": {
           "type": "link",
           "settings": {
             "label": "Bestill",
-            "link": ""
+            "link": "shopify://products/personlig-brownie-med-tekst"
           }
         },
         "link_6eTdFG": {
           "type": "link",
           "settings": {
             "label": "Om oss",
-            "link": ""
+            "link": "shopify://pages/contact"
           }
         },
         "link_3WyEgj": {
           "type": "link",
           "settings": {
             "label": "Kontakt",
-            "link": ""
+            "link": "shopify://pages/kontakt"
           }
         }
       },

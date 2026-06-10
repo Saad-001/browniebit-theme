@@ -16,13 +16,15 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/browniebit-hero-banner_jpg.jpg",
+            "image_mobile": "shopify://shop_images/brownie-5-original-ratio.jpg",
             "focal_point": "center",
-            "slide_link": "",
+            "slide_link": "shopify://products/personlig-brownie-med-tekst",
             "eyebrow": "Browniebit",
             "heading": "Håndlagde brownies",
             "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
             "button_label": "Browniebit",
-            "button_link": "",
+            "button_link": "shopify://products/personlig-brownie-med-tekst",
             "button_style": "outline",
             "button_arrow": true
           }
@@ -31,13 +33,14 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/Edit_this_image_by_keeping_the_Nano_Banana_Pro_67010_fbccde49-7fdd-491b-a257-45875d987af7.jpg",
             "focal_point": "center",
-            "slide_link": "",
+            "slide_link": "shopify://products/personlig-brownie-med-tekst",
             "eyebrow": "Browniebit",
             "heading": "Håndlagde brownies",
             "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
             "button_label": "Browniebit",
-            "button_link": "",
+            "button_link": "shopify://products/personlig-brownie-med-tekst",
             "button_style": "outline",
             "button_arrow": true
           }
@@ -46,13 +49,14 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/Edit_the_existing_brownie_imag_Nano_Banana_Pro_78905.jpg",
             "focal_point": "center",
-            "slide_link": "",
+            "slide_link": "shopify://products/personlig-brownie-med-tekst",
             "eyebrow": "Browniebit",
             "heading": "Håndlagde brownies",
             "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
             "button_label": "Browniebit",
-            "button_link": "",
+            "button_link": "shopify://products/personlig-brownie-med-tekst",
             "button_style": "outline",
             "button_arrow": true
           }
@@ -66,7 +70,7 @@
       "name": "Hero-slideshow",
       "settings": {
         "autoplay": true,
-        "autoplay_speed": 5,
+        "autoplay_speed": 4,
         "show_arrows": true,
         "show_dots": true,
         "priority_loading": true,
@@ -85,43 +89,13 @@
         "button_text_color": "#f7f0e3"
       }
     },
-    "hero_banner_tUfHPk": {
-      "type": "hero-banner",
-      "disabled": true,
-      "name": "Hero-banner",
-      "settings": {
-        "image": "shopify://shop_images/Edit_this_image_by_keeping_the_Nano_Banana_Pro_67010.jpg",
-        "focal_point": "center",
-        "priority_loading": true,
-        "height": "full",
-        "subtract_header": true,
-        "eyebrow": "Browniebit",
-        "heading": "Håndlagde brownies for de søte øyeblikkene",
-        "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
-        "button_label": "Handle nå",
-        "button_link": "shopify://products/personlig-brownie-med-tekst",
-        "button_style": "outline",
-        "button_arrow": true,
-        "button_full_width_mobile": false,
-        "content_vertical": "bottom",
-        "text_align": "left",
-        "content_width": 600,
-        "heading_color": "#ffffff",
-        "text_color": "#f7f0e3",
-        "overlay_color": "#2a0e16",
-        "overlay_opacity": 30,
-        "gradient_opacity": 35,
-        "button_bg": "#5c1a2e",
-        "button_text_color": "#f7f0e3"
-      }
-    },
     "hotpick_LFKcbE": {
       "type": "hotpick",
       "blocks": {
         "card_dMKDpE": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._00.58.26.png",
+            "image": "shopify://shop_images/brownie-3-original-ratio.jpg",
             "title": "Bursdagsbrownie",
             "subtitle": "",
             "price": "Fra 490 kr",
@@ -132,7 +106,7 @@
         "card_Rgfxaj": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._00.59.16.png",
+            "image": "shopify://shop_images/brownie-10-original-ratio.jpg",
             "title": "Personaliser Brownie",
             "subtitle": "",
             "price": "Fra 490 kr",
@@ -143,7 +117,7 @@
         "card_RG8Ayh": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Skjermbilde_2026-05-26_kl._01.02.01.png",
+            "image": "shopify://shop_images/brownie-4-original-ratio.jpg",
             "title": "Bursdagsbrownie",
             "subtitle": "",
             "price": "Fra 490 kr",
@@ -314,6 +288,115 @@
         "padding_bottom": 40
       }
     },
+    "video_feature_iawB3B": {
+      "type": "video-feature",
+      "name": "Video-feature",
+      "settings": {
+        "media_type": "shopify",
+        "video": "shopify://files/videos/IMG_2923.MOV",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "focal_point": "center",
+        "priority_loading": false,
+        "autoplay": true,
+        "loop": true,
+        "show_controls": false,
+        "show_sound_toggle": true,
+        "height": "ratio_1_1",
+        "width_style": "boxed",
+        "subtract_header": false,
+        "show_content": true,
+        "eyebrow": "Browniebit",
+        "heading": "Se hvordan vi baker",
+        "body": "<p>Bakt med ekte sjokolade og levert rett til døren. Velg smak, personaliser og nyt.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "button_arrow": true,
+        "button_full_width_mobile": false,
+        "content_vertical": "bottom",
+        "text_align": "center",
+        "content_width": 680,
+        "heading_color": "#ffffff",
+        "text_color": "#f7f0e3",
+        "overlay_color": "#2a0e16",
+        "overlay_opacity": 25,
+        "gradient_opacity": 35,
+        "button_bg": "#5c1a2e",
+        "button_text_color": "#f7f0e3",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "faq_section_f6tTKE": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_fdbL6w": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan jeg velge leveringsdato?",
+            "answer": "<p>Ja! Du kan velge ønsket leveringsdato i kassen. Vi anbefaler å velge en dato én virkedag tidligere for å være sikker på at bestillingen kommer i tide.</p>",
+            "open_by_default": true
+          }
+        },
+        "faq_CkqpCx": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvor lenge holder browniene seg ferske?",
+            "answer": "<p>Browniene holder seg saftige i opptil 7 dager ved romtemperatur i den forseglede emballasjen. De kan også fryses i opptil 3 måneder.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_UX7c9F": {
+          "type": "faq",
+          "settings": {
+            "question": "Er de trygge under levering?",
+            "answer": "<p>Absolutt. Vi pakker hver bestilling i beskyttende emballasje som holder browniene hele og ferske hele veien hjem til deg.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_WG9wDj": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvilke leveringsalternativer har dere?",
+            "answer": "<p>Vi sender med Posten over hele landet, og tilbyr henting hos oss. Fraktkostnaden vises i kassen.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_4V6FA8": {
+          "type": "faq",
+          "settings": {
+            "question": "Er emballasjen bærekraftig?",
+            "answer": "<p>Ja – emballasjen vår er resirkulerbar og valgt med tanke på både ferskhet og miljø.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_fdbL6w",
+        "faq_CkqpCx",
+        "faq_UX7c9F",
+        "faq_WG9wDj",
+        "faq_4V6FA8"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Har du spørsmål?",
+        "body": "<p>Finn alt du trenger å vite om våre brownies, levering og bestilling.</p>",
+        "image": "shopify://shop_images/IMG_1593_3.jpg",
+        "image_placeholder": true,
+        "image_position": "left",
+        "image_ratio": "square",
+        "image_focal": "center",
+        "single_open": true,
+        "heading_align_mobile": "left",
+        "color_background": "#f7f0e3",
+        "color_card": "#ffffff",
+        "color_accent": "#5c1a2e",
+        "padding_top": 40,
+        "padding_bottom": 70
+      }
+    },
     "kontakt_4BhnPU": {
       "type": "kontakt",
       "name": "Kontakt oss",
@@ -334,12 +417,13 @@
   },
   "order": [
     "hero_slideshow_gTTFtF",
-    "hero_banner_tUfHPk",
     "hotpick_LFKcbE",
     "saa_enkelt_er_det_TEnFNN",
     "social_proof_reviews_pBWWjj",
     "personal_heor_Q3nfQP",
     "ommeg_NtPBTV",
+    "video_feature_iawB3B",
+    "faq_section_f6tTKE",
     "kontakt_4BhnPU"
   ]
 }

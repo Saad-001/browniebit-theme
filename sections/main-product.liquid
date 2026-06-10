@@ -30,9 +30,11 @@ OPPDATER FILEN I SHOPIFY:
 
     font-family: 'DM Sans', sans-serif;
     color: var(--bb-text);
-    max-width: 1500px;
+    /* Follow the theme's page-width convention so the product lines up with the
+       header, footer and every other section. */
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 24px 48px 60px;
+    padding: 24px 5rem 60px;
     line-height: 1.5;
   }
   .bb-product * { box-sizing: border-box; }
@@ -56,7 +58,9 @@ OPPDATER FILEN I SHOPIFY:
 
   .bb-grid {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    /* minmax(0, …) lets each column shrink to its share — without it the gallery
+       column can blow past its track and crush the details column. */
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 56px;
   }
 
@@ -158,12 +162,10 @@ OPPDATER FILEN I SHOPIFY:
 
   .bb-thumbs {
     display: flex;
+    flex-wrap: wrap;          /* wrap into neat rows instead of clipping the last one */
     gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
     padding-bottom: 2px;
   }
-  .bb-thumbs::-webkit-scrollbar { display: none; }
 
   .bb-thumb {
     flex: 0 0 auto;
@@ -512,7 +514,16 @@ OPPDATER FILEN I SHOPIFY:
   .bb-accordion-content strong { font-weight: 700; color: var(--burgundy-deep); }
   .bb-accordion-content ul { padding-left: 20px; margin-bottom: 12px; }
 
-  @media (max-width: 900px) {
+  /* Tablet / small laptop: side-by-side gets cramped, so stack into one column
+     while keeping the desktop gallery (thumbnails + arrows). Centered and
+     width-capped so the square gallery doesn't become huge. */
+  @media (min-width: 769px) and (max-width: 989px) {
+    .bb-grid { grid-template-columns: 1fr; gap: 40px; }
+    .bb-image-column { width: 100%; max-width: 560px; margin-inline: auto; }
+    .bb-details { width: 100%; max-width: 560px; margin-inline: auto; }
+  }
+
+  @media (max-width: 768px) {
     .bb-product { padding: 16px 20px 50px; }
     .bb-grid { grid-template-columns: 1fr; gap: 28px; }
     .bb-details h1 { font-size: 30px; }
