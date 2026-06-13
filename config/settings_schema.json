@@ -1451,5 +1451,225 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.pickup_delivery_scheduler.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pds_enabled",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_enabled.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_enabled.info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pds_require_selection",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_require_selection.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_require_selection.info",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pds_heading",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_heading.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_heading.info",
+        "default": "Hvordan ønsker du å motta bestillingen din?"
+      },
+      {
+        "type": "text",
+        "id": "pds_date_placeholder",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_date_placeholder.label",
+        "default": "Velg en dato og et klokkeslett."
+      },
+      {
+        "type": "text",
+        "id": "pds_time_label",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_time_label.label",
+        "default": "Velg et tidspunkt"
+      },
+      {
+        "type": "text",
+        "id": "pds_saving_text",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_saving_text.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_saving_text.info",
+        "default": "Lagrer valget ditt …"
+      },
+      {
+        "type": "range",
+        "id": "pds_lead_days",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_lead_days.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_lead_days.info",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "unit": "d",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "pds_max_days_ahead",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_max_days_ahead.label",
+        "min": 7,
+        "max": 90,
+        "step": 1,
+        "unit": "d",
+        "default": 60
+      },
+      {
+        "type": "select",
+        "id": "pds_slot_interval",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_slot_interval.label",
+        "options": [
+          { "value": "30", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_slot_interval.options__1.label" },
+          { "value": "60", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_slot_interval.options__2.label" }
+        ],
+        "default": "60"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.pickup_delivery_scheduler.settings.header__pickup.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "pds_pickup_enabled",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_pickup_enabled.label",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pds_pickup_label",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_pickup_label.label",
+        "default": "Henting i butikk"
+      },
+      {
+        "type": "text",
+        "id": "pds_location_name",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_location_name.label",
+        "default": "Browniebit"
+      },
+      {
+        "type": "text",
+        "id": "pds_location_address",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_location_address.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_location_address.info",
+        "default": "Tante Ulrikkes vei 12A, Oslo 0984"
+      },
+      {
+        "type": "textarea",
+        "id": "pds_pickup_checkout_note",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_pickup_checkout_note.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_pickup_checkout_note.info",
+        "default": "Du har valgt henting. Husk å også velge «Henting i butikk» som leveringsmetode i kassen."
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.pickup_delivery_scheduler.settings.header__delivery.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "pds_delivery_enabled",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_delivery_enabled.label",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pds_delivery_label",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_delivery_label.label",
+        "default": "Levering"
+      },
+      {
+        "type": "textarea",
+        "id": "pds_delivery_info",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_delivery_info.label",
+        "info": "t:settings_schema.pickup_delivery_scheduler.settings.pds_delivery_info.info"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.pickup_delivery_scheduler.settings.header__hours.content"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.pickup_delivery_scheduler.settings.paragraph__hours.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "pds_mon_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_mon_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_mon_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_mon_open.label", "default": "15:00" },
+      { "type": "text", "id": "pds_mon_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_mon_close.label", "default": "18:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_tue_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_tue_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_tue_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_tue_open.label", "default": "15:00" },
+      { "type": "text", "id": "pds_tue_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_tue_close.label", "default": "18:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_wed_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_wed_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_wed_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_wed_open.label", "default": "15:00" },
+      { "type": "text", "id": "pds_wed_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_wed_close.label", "default": "18:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_thu_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_thu_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_thu_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_thu_open.label", "default": "15:00" },
+      { "type": "text", "id": "pds_thu_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_thu_close.label", "default": "18:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_fri_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_fri_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_fri_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_fri_open.label", "default": "14:00" },
+      { "type": "text", "id": "pds_fri_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_fri_close.label", "default": "17:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_sat_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sat_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_sat_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sat_open.label", "default": "12:00" },
+      { "type": "text", "id": "pds_sat_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sat_close.label", "default": "15:30" },
+      {
+        "type": "checkbox",
+        "id": "pds_sun_closed",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sun_closed.label",
+        "default": false
+      },
+      { "type": "text", "id": "pds_sun_open", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sun_open.label", "default": "12:00" },
+      { "type": "text", "id": "pds_sun_close", "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_sun_close.label", "default": "14:00" },
+      {
+        "type": "header",
+        "content": "t:settings_schema.pickup_delivery_scheduler.settings.header__appearance.content"
+      },
+      {
+        "type": "color",
+        "id": "pds_accent_color",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_accent_color.label",
+        "default": "#5b1a1a"
+      },
+      {
+        "type": "color",
+        "id": "pds_surface_color",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_surface_color.label",
+        "default": "#f3ead7"
+      },
+      {
+        "type": "color",
+        "id": "pds_border_color",
+        "label": "t:settings_schema.pickup_delivery_scheduler.settings.pds_border_color.label",
+        "default": "#d9c9a8"
+      }
+    ]
   }
 ]

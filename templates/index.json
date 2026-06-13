@@ -33,7 +33,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Edit_this_image_by_keeping_the_Nano_Banana_Pro_67010_fbccde49-7fdd-491b-a257-45875d987af7.jpg",
+            "image": "shopify://shop_images/browniebit-personlig-brownie-grattis-med-dagen.jpg",
             "focal_point": "center",
             "slide_link": "shopify://products/personlig-brownie-med-tekst",
             "eyebrow": "Browniebit",
@@ -49,7 +49,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Edit_the_existing_brownie_imag_Nano_Banana_Pro_78905.jpg",
+            "image": "shopify://shop_images/browniebit-personlig-brownie-bursdag.jpg",
             "focal_point": "center",
             "slide_link": "shopify://products/personlig-brownie-med-tekst",
             "eyebrow": "Browniebit",
@@ -383,7 +383,7 @@
         "eyebrow": "FAQ",
         "heading": "Har du spørsmål?",
         "body": "<p>Finn alt du trenger å vite om våre brownies, levering og bestilling.</p>",
-        "image": "shopify://shop_images/IMG_1593_3.jpg",
+        "image": "shopify://shop_images/IMG_2202_2.jpg",
         "image_placeholder": true,
         "image_position": "left",
         "image_ratio": "square",

@@ -298,6 +298,50 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Browniebit",
+        "image": "https://cdn.shopify.com/s/files/1/0965/1549/0158/files/Browniebit-brand-logo.png?v=1781283175",
+        "@id": "https://browniebit.no",
+        "url": "https://browniebit.no",
+        "telephone": "+47 40747706",
+        "priceRange": "kr",
+        "address": {
+          "@type": "PostalAddress",
+          "postalCode": "0984",
+          "addressLocality": "Oslo",
+          "addressCountry": "NO"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "15:00",
+            "closes": "18:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "14:00",
+            "closes": "17:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "12:00",
+            "closes": "15:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "12:00",
+            "closes": "14:00"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

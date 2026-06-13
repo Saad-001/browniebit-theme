@@ -348,6 +348,121 @@
         }
       }
     },
+    "pickup_delivery_scheduler": {
+      "name": "Pickup & Delivery Scheduler",
+      "settings": {
+        "pds_enabled": {
+          "label": "Enable scheduler",
+          "info": "Shows a Store Pickup / Delivery picker on the cart, and saves the choice to the order. Only Store Pickup includes a date & time."
+        },
+        "pds_require_selection": {
+          "label": "Require a date & time before checkout",
+          "info": "Disables the checkout button until the customer picks a method, date and time."
+        },
+        "pds_heading": {
+          "label": "Heading",
+          "info": "Shown above the picker. Leave blank to hide."
+        },
+        "pds_date_placeholder": {
+          "label": "Date field placeholder"
+        },
+        "pds_time_label": {
+          "label": "Time slots label"
+        },
+        "pds_saving_text": {
+          "label": "Saving message",
+          "info": "Shown with a loader while the selection is being saved to the order."
+        },
+        "pds_lead_days": {
+          "label": "Minimum lead time (days)",
+          "info": "How many days ahead the earliest selectable date is (e.g. 2 = order today, earliest pickup is in 2 days)."
+        },
+        "pds_max_days_ahead": {
+          "label": "How far ahead customers can book (days)"
+        },
+        "pds_slot_interval": {
+          "label": "Time slot length",
+          "options__1": {
+            "label": "30 minutes"
+          },
+          "options__2": {
+            "label": "1 hour"
+          }
+        },
+        "header__pickup": {
+          "content": "Store Pickup"
+        },
+        "pds_pickup_enabled": {
+          "label": "Offer store pickup"
+        },
+        "pds_pickup_label": {
+          "label": "Pickup button label"
+        },
+        "pds_location_name": {
+          "label": "Pickup location name"
+        },
+        "pds_location_address": {
+          "label": "Pickup address",
+          "info": "Please confirm the correct address (e.g. Tante Ulrikkes vei 12A, Oslo 0984)."
+        },
+        "pds_pickup_checkout_note": {
+          "label": "Pickup checkout note",
+          "info": "Shown only when Store Pickup is selected. Reminds the customer to also choose pickup at checkout."
+        },
+        "header__delivery": {
+          "content": "Delivery"
+        },
+        "pds_delivery_enabled": {
+          "label": "Offer delivery"
+        },
+        "pds_delivery_label": {
+          "label": "Delivery button label"
+        },
+        "pds_delivery_info": {
+          "label": "Delivery info text",
+          "info": "Optional note shown when Delivery is selected."
+        },
+        "header__hours": {
+          "content": "Opening hours (applies to pickup & delivery)"
+        },
+        "paragraph__hours": {
+          "content": "Use 24-hour HH:MM format (e.g. 15:00, 18:30). Tick \"Closed\" to remove a day from the calendar."
+        },
+        "pds_mon_closed": { "label": "Monday — closed" },
+        "pds_mon_open": { "label": "Monday open" },
+        "pds_mon_close": { "label": "Monday close" },
+        "pds_tue_closed": { "label": "Tuesday — closed" },
+        "pds_tue_open": { "label": "Tuesday open" },
+        "pds_tue_close": { "label": "Tuesday close" },
+        "pds_wed_closed": { "label": "Wednesday — closed" },
+        "pds_wed_open": { "label": "Wednesday open" },
+        "pds_wed_close": { "label": "Wednesday close" },
+        "pds_thu_closed": { "label": "Thursday — closed" },
+        "pds_thu_open": { "label": "Thursday open" },
+        "pds_thu_close": { "label": "Thursday close" },
+        "pds_fri_closed": { "label": "Friday — closed" },
+        "pds_fri_open": { "label": "Friday open" },
+        "pds_fri_close": { "label": "Friday close" },
+        "pds_sat_closed": { "label": "Saturday — closed" },
+        "pds_sat_open": { "label": "Saturday open" },
+        "pds_sat_close": { "label": "Saturday close" },
+        "pds_sun_closed": { "label": "Sunday — closed" },
+        "pds_sun_open": { "label": "Sunday open" },
+        "pds_sun_close": { "label": "Sunday close" },
+        "header__appearance": {
+          "content": "Appearance"
+        },
+        "pds_accent_color": {
+          "label": "Accent colour"
+        },
+        "pds_surface_color": {
+          "label": "Surface / card colour"
+        },
+        "pds_border_color": {
+          "label": "Border colour"
+        }
+      }
+    },
     "layout": {
       "name": "Layout",
       "settings": {

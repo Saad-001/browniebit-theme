@@ -1,0 +1,365 @@
+/* Pickup & Delivery Scheduler
+   Colours are driven by inline custom properties set from theme settings:
+   --pds-accent (burgundy), --pds-surface (cream), --pds-border */
+
+pickup-delivery-scheduler {
+  --pds-accent: #5b1a1a;
+  --pds-surface: #f3ead7;
+  --pds-border: #d9c9a8;
+  --pds-radius: 10px;
+
+  display: block;
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+.pds__heading {
+  margin: 0 0 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02rem;
+}
+
+/* ---- Method toggle ---- */
+.pds__methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.pds__method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.2rem 0.8rem;
+  background: var(--pds-surface);
+  border: 1px solid var(--pds-border);
+  border-radius: var(--pds-radius);
+  color: var(--pds-accent);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 1.4rem;
+}
+
+.pds__method:hover {
+  border-color: var(--pds-accent);
+}
+
+.pds__method[aria-selected='true'] {
+  background: color-mix(in srgb, var(--pds-accent) 14%, var(--pds-surface));
+  border-color: var(--pds-accent);
+  box-shadow: inset 0 0 0 1px var(--pds-accent);
+}
+
+.pds__method-icon svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.pds__method-label {
+  font-weight: 500;
+}
+
+/* ---- Location / delivery info ---- */
+.pds__location,
+.pds__delivery-info {
+  display: none;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  background: var(--pds-surface);
+  border: 1px solid var(--pds-border);
+  border-radius: var(--pds-radius);
+  line-height: 1.4;
+}
+
+.pds__location.is-active,
+.pds__delivery-info.is-active {
+  display: block;
+}
+
+/* ---- Pickup checkout reminder note (shown only for pickup) ---- */
+.pds__pickup-note {
+  display: none;
+  margin-top: 0.8rem;
+  padding: 1rem 1.2rem;
+  background: color-mix(in srgb, var(--pds-accent) 8%, #fff);
+  border: 1px solid var(--pds-accent);
+  border-left-width: 3px;
+  border-radius: var(--pds-radius);
+  line-height: 1.4;
+  font-size: 1.3rem;
+  color: rgb(var(--color-foreground));
+}
+
+.pds__pickup-note.is-active {
+  display: block;
+}
+
+.pds__location-name {
+  display: block;
+  color: var(--pds-accent);
+}
+
+.pds__location-address {
+  display: block;
+  opacity: 0.85;
+}
+
+/* ---- Date trigger ---- */
+.pds__field {
+  position: relative;
+}
+
+.pds__date-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 1.1rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--pds-border);
+  border-radius: var(--pds-radius);
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+.pds__date-trigger:hover {
+  border-color: var(--pds-accent);
+}
+
+.pds__date-icon svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--pds-accent);
+  flex-shrink: 0;
+}
+
+.pds__date-text {
+  opacity: 0.7;
+}
+
+.pds__date-trigger.is-filled .pds__date-text {
+  opacity: 1;
+  font-weight: 500;
+  color: var(--pds-accent);
+}
+
+/* ---- Calendar panel (renders in normal flow, expands below the field) ---- */
+pickup-delivery-scheduler .pds__panel {
+  position: static;
+  display: block;
+  margin-top: 0.6rem;
+  background: #fff;
+  border: 1px solid var(--pds-border);
+  border-radius: var(--pds-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem;
+}
+
+pickup-delivery-scheduler .pds__panel[hidden] {
+  display: none;
+}
+
+.pds__cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.pds__cal-title {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.pds__cal-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--pds-accent);
+}
+
+.pds__cal-nav:hover:not(:disabled) {
+  background: var(--pds-surface);
+}
+
+.pds__cal-nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pds__cal-prev svg {
+  transform: rotate(90deg);
+}
+
+.pds__cal-next svg {
+  transform: rotate(-90deg);
+}
+
+.pds__cal-nav svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.pds__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+}
+
+.pds__cal-dow {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  opacity: 0.6;
+  padding: 0.4rem 0;
+}
+
+.pds__cal-day {
+  aspect-ratio: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+.pds__cal-day:hover:not(:disabled) {
+  background: var(--pds-surface);
+}
+
+.pds__cal-day.is-today {
+  box-shadow: inset 0 0 0 1px var(--pds-border);
+}
+
+.pds__cal-day.is-selected {
+  background: var(--pds-accent);
+  color: #fff;
+}
+
+.pds__cal-day:disabled,
+.pds__cal-day.is-empty {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pds__cal-day.is-empty {
+  opacity: 0;
+}
+
+/* ---- Time slots ---- */
+.pds__slots {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--pds-border);
+  padding-top: 1rem;
+}
+
+.pds__slots[hidden] {
+  display: none;
+}
+
+.pds__slots-label {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.pds__slots-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+
+.pds__slot {
+  padding: 0.8rem 0.6rem;
+  background: var(--pds-surface);
+  border: 1px solid var(--pds-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: var(--pds-accent);
+  white-space: nowrap;
+}
+
+.pds__slot:hover {
+  border-color: var(--pds-accent);
+}
+
+.pds__slot.is-selected {
+  background: var(--pds-accent);
+  border-color: var(--pds-accent);
+  color: #fff;
+}
+
+.pds__slots-empty {
+  font-size: 1.3rem;
+  opacity: 0.7;
+}
+
+/* ---- Error ---- */
+.pds__error {
+  margin: 0.8rem 0 0;
+  color: rgb(var(--color-foreground));
+  background: color-mix(in srgb, var(--pds-accent) 10%, #fff);
+  border: 1px solid var(--pds-accent);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-size: 1.3rem;
+}
+
+.pds__error[hidden] {
+  display: none;
+}
+
+/* ---- Saving loader ---- */
+.pds__loader {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0;
+  font-size: 1.3rem;
+  color: var(--pds-accent);
+}
+
+.pds__loader[hidden] {
+  display: none;
+}
+
+.pds__spinner {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid color-mix(in srgb, var(--pds-accent) 30%, transparent);
+  border-top-color: var(--pds-accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pds-spin 0.7s linear infinite;
+}
+
+@keyframes pds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Checkout disabled state hook ---- */
+.pds-checkout-blocked {
+  opacity: 0.5;
+  pointer-events: none;
+}

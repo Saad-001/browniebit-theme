@@ -104,6 +104,7 @@
                 </small>
               </div>
             {%- else -%}
+              {% render 'pickup-delivery-scheduler' %}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <button
                   type="submit"

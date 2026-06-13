@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Black_and_White_Minimalist_Elegant_Modern_Typography_Creative_Studio_Brand_Logo-3_0b2bdbf1-e030-4aa2-8271-84e70bf76c4d.png",
+    "logo": "shopify://shop_images/Browniebit-brand-logo.png",
     "logo_width": 130,
     "type_header_font": "playfair_display_n6",
     "heading_scale": 100,
@@ -127,6 +127,13 @@
     "show_cart_note": false,
     "cart_drawer_collection": "",
     "cart_color_scheme": "scheme-1",
+    "pds_heading": "Hvordan ønsker du å motta bestillingen din?",
+    "pds_date_placeholder": "Velg en dato og et klokkeslett.",
+    "pds_time_label": "Velg et tidspunkt",
+    "pds_saving_text": "Lagrer valget ditt …",
+    "pds_pickup_label": "Henting i butikk",
+    "pds_delivery_enabled": true,
+    "pds_delivery_label": "Levering",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -167,6 +174,28 @@
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
+      },
+      "13726877604780529939": {
+        "type": "shopify://apps/ds-delivery-date-time/blocks/ds-date-picker/12b16554-93e6-4c9a-8f3a-563dadafeacb",
+        "disabled": true,
+        "settings": {
+          "custom_css": "",
+          "ds_view_pogition": "cart",
+          "method_empty_than_button_enable": "0",
+          "method_block_active": "#cecece",
+          "block_border": "#dadada",
+          "icon_color": "#333333",
+          "icon_color_hover": "#007bff",
+          "error_message": "#ff0000",
+          "date_time_text_color": "#000000",
+          "input_background_color": "#ffffff",
+          "input_border_color": "#cccccc",
+          "input_text_color": "#333333",
+          "input_placeholder_color": "#999999",
+          "select_time_hover": "#f0f0f0",
+          "pickup_location_active": "#eaeaea",
+          "pickup_location_focus": "#666666"
+        }
       }
     },
     "color_schemes": {

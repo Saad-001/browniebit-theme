@@ -1,0 +1,125 @@
+{% comment %}
+  Renders a custom Store Pickup / Delivery scheduler (only pickup has date & time).
+
+  - Fully configurable from Theme settings → "Pickup & Delivery Scheduler".
+  - Saves the customer's choice as cart (order) attributes, so it appears on the
+    order in the Shopify admin under "Additional details".
+  - Works on both the cart page and the cart drawer.
+
+  Usage:
+    {% render 'pickup-delivery-scheduler' %}
+{% endcomment %}
+
+{%- liquid
+  assign s = settings
+  assign enabled = s.pds_enabled
+-%}
+
+{%- if enabled -%}
+  {%- comment -%}
+    CSS + JS load whenever the feature is enabled (even with an empty cart) so the
+    custom element is always defined. This matters because the cart drawer can be
+    AJAX-injected when the first item is added, and <script> tags inserted via
+    innerHTML do not execute — the element must already be registered.
+  {%- endcomment -%}
+  {{ 'pickup-delivery-scheduler.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'pickup-delivery-scheduler.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if enabled and cart != empty -%}
+  {%- capture schedule_json -%}
+    {
+      "0": { "closed": {% if s.pds_sun_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_sun_open }}", "close": "{{ s.pds_sun_close }}" },
+      "1": { "closed": {% if s.pds_mon_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_mon_open }}", "close": "{{ s.pds_mon_close }}" },
+      "2": { "closed": {% if s.pds_tue_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_tue_open }}", "close": "{{ s.pds_tue_close }}" },
+      "3": { "closed": {% if s.pds_wed_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_wed_open }}", "close": "{{ s.pds_wed_close }}" },
+      "4": { "closed": {% if s.pds_thu_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_thu_open }}", "close": "{{ s.pds_thu_close }}" },
+      "5": { "closed": {% if s.pds_fri_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_fri_open }}", "close": "{{ s.pds_fri_close }}" },
+      "6": { "closed": {% if s.pds_sat_closed %}true{% else %}false{% endif %}, "open": "{{ s.pds_sat_open }}", "close": "{{ s.pds_sat_close }}" }
+    }
+  {%- endcapture -%}
+
+  {%- capture config_json -%}
+    {
+      "leadDays": {{ s.pds_lead_days | default: 2 }},
+      "maxDaysAhead": {{ s.pds_max_days_ahead | default: 60 }},
+      "slotInterval": {{ s.pds_slot_interval | default: 60 }},
+      "requireSelection": {% if s.pds_require_selection %}true{% else %}false{% endif %},
+      "pickupEnabled": {% if s.pds_pickup_enabled %}true{% else %}false{% endif %},
+      "deliveryEnabled": {% if s.pds_delivery_enabled %}true{% else %}false{% endif %},
+      "schedule": {{ schedule_json | strip_newlines }}
+    }
+  {%- endcapture -%}
+
+  <pickup-delivery-scheduler
+    class="pds"
+    style="--pds-accent: {{ s.pds_accent_color }}; --pds-surface: {{ s.pds_surface_color }}; --pds-border: {{ s.pds_border_color }};"
+    data-saved-method="{{ cart.attributes['Fulfillment Method'] | escape }}"
+    data-saved-date="{{ cart.attributes['Selected Date'] | escape }}"
+    data-saved-time="{{ cart.attributes['Selected Time'] | escape }}"
+  >
+    <script type="application/json" class="pds__config">{{ config_json | strip_newlines }}</script>
+
+    {%- if s.pds_heading != blank -%}
+      <p class="pds__heading">{{ s.pds_heading }}</p>
+    {%- endif -%}
+
+    {%- if s.pds_pickup_enabled and s.pds_delivery_enabled -%}
+      <div class="pds__methods" role="tablist">
+        <button type="button" class="pds__method" data-method="pickup" role="tab" aria-selected="false">
+          <span class="pds__method-icon">{{ 'icon-pickup.svg' | inline_asset_content }}</span>
+          <span class="pds__method-label">{{ s.pds_pickup_label | default: 'Henting i butikk' }}</span>
+        </button>
+        <button type="button" class="pds__method" data-method="delivery" role="tab" aria-selected="false">
+          <span class="pds__method-icon">{{ 'icon-delivery.svg' | inline_asset_content }}</span>
+          <span class="pds__method-label">{{ s.pds_delivery_label | default: 'Levering' }}</span>
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- if s.pds_pickup_enabled -%}
+      <div class="pds__location" data-for-method="pickup">
+        <strong class="pds__location-name">{{ s.pds_location_name | default: 'Browniebit' }}</strong>{%- comment -%} brand name — not translated {%- endcomment -%}
+        {%- if s.pds_location_address != blank -%}
+          <span class="pds__location-address">{{ s.pds_location_address }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.pds_delivery_enabled and s.pds_delivery_info != blank -%}
+      <div class="pds__delivery-info" data-for-method="delivery">{{ s.pds_delivery_info }}</div>
+    {%- endif -%}
+
+    <div class="pds__field">
+      <button type="button" class="pds__date-trigger" aria-haspopup="dialog" aria-expanded="false">
+        <span class="pds__date-icon">{{ 'icon-calendar.svg' | inline_asset_content }}</span>
+        <span class="pds__date-text">{{ s.pds_date_placeholder | default: 'Velg en dato og et klokkeslett.' }}</span>
+      </button>
+
+      <div class="pds__panel" role="dialog" aria-label="Select date" hidden>
+        <div class="pds__cal-header">
+          <button type="button" class="pds__cal-nav pds__cal-prev" aria-label="Previous month">{{ 'icon-caret.svg' | inline_asset_content }}</button>
+          <span class="pds__cal-title" aria-live="polite"></span>
+          <button type="button" class="pds__cal-nav pds__cal-next" aria-label="Next month">{{ 'icon-caret.svg' | inline_asset_content }}</button>
+        </div>
+        <div class="pds__cal-grid" role="grid"></div>
+
+        <div class="pds__slots" hidden>
+          <p class="pds__slots-label">{{ s.pds_time_label | default: 'Velg et tidspunkt' }}</p>
+          <div class="pds__slots-list" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+
+    {%- if s.pds_pickup_checkout_note != blank -%}
+      <div class="pds__pickup-note" data-for-method="pickup">{{ s.pds_pickup_checkout_note }}</div>
+    {%- endif -%}
+
+    <p class="pds__error" role="alert" hidden></p>
+
+    <p class="pds__loader" role="status" hidden>
+      <span class="pds__spinner" aria-hidden="true"></span>
+      <span class="pds__loader-text">{{ s.pds_saving_text | default: 'Lagrer valget ditt …' }}</span>
+    </p>
+  </pickup-delivery-scheduler>
+{%- endif -%}

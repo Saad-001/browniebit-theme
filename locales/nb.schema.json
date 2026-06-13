@@ -273,6 +273,121 @@
         }
       }
     },
+    "pickup_delivery_scheduler": {
+      "name": "Planlegger for henting og levering",
+      "settings": {
+        "pds_enabled": {
+          "label": "Aktiver planlegger",
+          "info": "Viser en velger for henting i butikk / levering i handlekurven, og lagrer valget på bestillingen. Bare henting i butikk har dato og klokkeslett."
+        },
+        "pds_require_selection": {
+          "label": "Krev dato og klokkeslett før utsjekk",
+          "info": "Deaktiverer utsjekk-knappen til kunden har valgt metode, dato og klokkeslett."
+        },
+        "pds_heading": {
+          "label": "Overskrift",
+          "info": "Vises over velgeren. La stå tom for å skjule."
+        },
+        "pds_date_placeholder": {
+          "label": "Plassholder for datofelt"
+        },
+        "pds_time_label": {
+          "label": "Etikett for tidspunkter"
+        },
+        "pds_saving_text": {
+          "label": "Lagringsmelding",
+          "info": "Vises med en laste-indikator mens valget lagres på bestillingen."
+        },
+        "pds_lead_days": {
+          "label": "Minimum ledetid (dager)",
+          "info": "Hvor mange dager frem i tid den tidligste valgbare datoen er (f.eks. 2 = bestill i dag, tidligste henting om 2 dager)."
+        },
+        "pds_max_days_ahead": {
+          "label": "Hvor langt frem kundene kan bestille (dager)"
+        },
+        "pds_slot_interval": {
+          "label": "Lengde på tidsluke",
+          "options__1": {
+            "label": "30 minutter"
+          },
+          "options__2": {
+            "label": "1 time"
+          }
+        },
+        "header__pickup": {
+          "content": "Henting i butikk"
+        },
+        "pds_pickup_enabled": {
+          "label": "Tilby henting i butikk"
+        },
+        "pds_pickup_label": {
+          "label": "Etikett for henteknapp"
+        },
+        "pds_location_name": {
+          "label": "Navn på hentested"
+        },
+        "pds_location_address": {
+          "label": "Henteadresse",
+          "info": "Bekreft riktig adresse (f.eks. Tante Ulrikkes vei 12A, Oslo 0984)."
+        },
+        "pds_pickup_checkout_note": {
+          "label": "Merknad om henting i kassen",
+          "info": "Vises kun når henting i butikk er valgt. Minner kunden om å også velge henting i kassen."
+        },
+        "header__delivery": {
+          "content": "Levering"
+        },
+        "pds_delivery_enabled": {
+          "label": "Tilby levering"
+        },
+        "pds_delivery_label": {
+          "label": "Etikett for leveringsknapp"
+        },
+        "pds_delivery_info": {
+          "label": "Informasjonstekst for levering",
+          "info": "Valgfri merknad som vises når levering er valgt."
+        },
+        "header__hours": {
+          "content": "Åpningstider (gjelder henting og levering)"
+        },
+        "paragraph__hours": {
+          "content": "Bruk 24-timers format TT:MM (f.eks. 15:00, 18:30). Huk av «Stengt» for å fjerne en dag fra kalenderen."
+        },
+        "pds_mon_closed": { "label": "Mandag – stengt" },
+        "pds_mon_open": { "label": "Mandag åpner" },
+        "pds_mon_close": { "label": "Mandag stenger" },
+        "pds_tue_closed": { "label": "Tirsdag – stengt" },
+        "pds_tue_open": { "label": "Tirsdag åpner" },
+        "pds_tue_close": { "label": "Tirsdag stenger" },
+        "pds_wed_closed": { "label": "Onsdag – stengt" },
+        "pds_wed_open": { "label": "Onsdag åpner" },
+        "pds_wed_close": { "label": "Onsdag stenger" },
+        "pds_thu_closed": { "label": "Torsdag – stengt" },
+        "pds_thu_open": { "label": "Torsdag åpner" },
+        "pds_thu_close": { "label": "Torsdag stenger" },
+        "pds_fri_closed": { "label": "Fredag – stengt" },
+        "pds_fri_open": { "label": "Fredag åpner" },
+        "pds_fri_close": { "label": "Fredag stenger" },
+        "pds_sat_closed": { "label": "Lørdag – stengt" },
+        "pds_sat_open": { "label": "Lørdag åpner" },
+        "pds_sat_close": { "label": "Lørdag stenger" },
+        "pds_sun_closed": { "label": "Søndag – stengt" },
+        "pds_sun_open": { "label": "Søndag åpner" },
+        "pds_sun_close": { "label": "Søndag stenger" },
+        "header__appearance": {
+          "content": "Utseende"
+        },
+        "pds_accent_color": {
+          "label": "Aksentfarge"
+        },
+        "pds_surface_color": {
+          "label": "Overflate-/kortfarge"
+        },
+        "pds_border_color": {
+          "label": "Kantfarge"
+        }
+      }
+    },
     "cards": {
       "name": "Produktkort",
       "settings": {
