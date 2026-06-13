@@ -2076,7 +2076,8 @@ input[type='checkbox'] {
 .cart-count-bubble {
   position: absolute;
   background-color: rgb(var(--color-button));
-  color: rgb(var(--color-button-text));
+  /* color: rgb(var(--color-button-text)); */
+  color: #740318;
   height: 1.7rem;
   width: 1.7rem;
   border-radius: 100%;

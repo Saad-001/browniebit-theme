@@ -14,13 +14,8 @@
     --f-cream-line: {{ cream_line }};
     background: var(--f-burgundy);
     color: var(--f-cream);
-    padding: {{ section.settings.padding_top }}px 24px 40px;
+    padding: {{ section.settings.padding_top }}px 0 40px;
     font-family: 'Inter', system-ui, sans-serif;
-  }
-
-  #{{ section_id }} .f-container {
-    max-width: 1180px;
-    margin: 0 auto;
   }
 
   #{{ section_id }} .f-top {
@@ -170,6 +165,21 @@
     display: flex;
     gap: 32px;
     flex-wrap: wrap;
+    flex: 1;
+  }
+
+  #{{ section_id }} .f-payment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #{{ section_id }} .f-payment svg {
+    width: 38px;
+    height: 24px;
+    border-radius: 4px;
   }
 
   #{{ section_id }} .f-nav a {
@@ -187,11 +197,13 @@
     font-size: 13px;
     color: var(--f-cream-muted);
     margin: 0;
+    flex: 1;
+    text-align: right;
   }
 
   @media (max-width: 860px) {
     #{{ section_id }} {
-      padding: {{ section.settings.padding_top }}px 20px 32px;
+      padding: {{ section.settings.padding_top }}px 0 32px;
     }
     #{{ section_id }} .f-top {
       grid-template-columns: 1fr;
@@ -206,6 +218,11 @@
     #{{ section_id }} .f-nav {
       justify-content: center;
       gap: 24px;
+      flex: none;
+    }
+    #{{ section_id }} .f-copyright {
+      flex: none;
+      text-align: center;
     }
     #{{ section_id }} .f-newsletter-form {
       flex-direction: column;
@@ -218,7 +235,7 @@
 </style>
 
 <section id="{{ section_id }}">
-  <div class="f-container">
+  <div class="f-container page-width">
 
     <div class="f-top">
 
@@ -281,6 +298,14 @@
           {%- endif -%}
         {%- endfor -%}
       </nav>
+
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <div class="f-payment" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <span role="listitem">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
 
       <p class="f-copyright">© {{ 'now' | date: '%Y' }} {{ section.settings.brand_name }} · {{ section.settings.location }}</p>
     </div>
@@ -383,6 +408,17 @@
       "id": "cream_color",
       "label": "Krem tekst",
       "default": "#F7F0E3"
+    },
+    {
+      "type": "header",
+      "content": "Betalingsikoner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Vis betalingsikoner",
+      "info": "Viser ikonene for betalingsmåtene butikken godtar.",
+      "default": true
     },
     {
       "type": "header",
